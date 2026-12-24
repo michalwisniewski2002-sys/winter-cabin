@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>for olivia</title>
+<meta name="description" content="a little cabin in the snow">
+<meta property="og:title" content="for olivia">
+<meta property="og:description" content="a little cabin in the snow">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="for olivia">
+<meta name="twitter:description" content="a little cabin in the snow">
+<meta name="theme-color" content="#0d1017">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1017'/%3E%3Cpath d='M6 15 L16 7 L26 15Z' fill='%232a2f3c'/%3E%3Crect x='8' y='15' width='16' height='11' fill='%2320242f'/%3E%3Crect x='11' y='17' width='7' height='6' rx='1' fill='%23e8b86a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Caveat:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1017;--ink:#efe6d6;--soft:#bdb19d;--gold:#e8b86a;--line:#2c3140;--paper:#f3e8d4;--paperInk:#2b2320}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;justify-content:center;overflow-x:hidden;background:radial-gradient(ellipse at 50% 30%,#161a26 0%,var(--bg) 70%)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;transition:opacity 4s ease}
+#snow.calm{opacity:.12}
+.ending{text-align:center}
+.timer{display:flex;justify-content:center;gap:clamp(14px,3vw,34px);margin:.6em 0 1.6em}
+.timer span{display:flex;flex-direction:column;align-items:center;min-width:3.2em}
+.timer b{font-family:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:500;font-size:clamp(34px,4.6vw,56px);color:#e8b86a;line-height:1;font-variant-numeric:tabular-nums}
+.timer i{font-style:normal;font-size:13px;letter-spacing:.12em;color:#a8a39a;margin-top:.5em}
+.ending .q{border-left:0;padding-left:0}
+#clock{position:fixed;top:18px;right:22px;z-index:2;font-family:Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.12em;color:#6f6a60}
+main{position:relative;z-index:1;width:100%;max-width:760px;padding:8vh 32px 9vh;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.scene:focus{outline:none}
+.scene{display:none;opacity:0;transition:opacity 1.1s ease}
+.scene.on{display:block}
+.scene.show{opacity:1}
+.n{font-style:italic;color:var(--soft);font-size:clamp(20px,1.9vw,26px);line-height:1.6;margin:0 0 20px}
+.q{color:var(--gold);font-size:clamp(21px,2vw,27px);line-height:1.5;margin:8px 0 22px;padding-left:16px;border-left:2px solid #6b5530}
+.q small{display:block;font-family:Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.06em;color:#8a7d66;margin-top:6px;font-style:normal}
+.big{font-size:clamp(34px,3.4vw,46px);line-height:1.2;margin:6px 0 26px;font-weight:500;color:var(--ink)}
+.btn{position:relative;display:block;width:100%;text-align:left;background:transparent;border:1px solid var(--line);color:var(--ink);font-family:inherit;font-size:clamp(19px,1.7vw,23px);padding:15px 20px;margin:12px 0;border-radius:12px;cursor:pointer;transition:border-color .3s,background .3s}
+.btn:hover{border-color:var(--gold);background:#1a1d28}
+.btn:focus-visible{border-color:var(--gold);background:#1a1d28;outline:none;box-shadow:0 0 0 3px rgba(232,184,106,.28)}
+.btn:active{transform:translateY(1px)}
+.btn small{display:block;font-family:Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:var(--soft);margin-top:5px;font-style:normal}
+.btn.done{opacity:.62}
+.btn.done:hover,.btn.done:focus-visible{opacity:1}
+.btn.done{padding-right:46px}
+.btn.done::after{content:"\2726";position:absolute;top:14px;right:18px;color:var(--gold)}
+.btn.gold{border-color:var(--gold);margin-top:22px}
+.btn.gold:hover,.btn.gold:focus-visible{background:#221d18}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.doors .btn{margin:8px 0}
+.note{position:relative;background:var(--paper);color:var(--paperInk);border-radius:6px;padding:30px 34px 34px;margin:30px 0 26px;transform:rotate(-.6deg);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.note::before{content:"";position:absolute;top:-11px;left:50%;width:96px;height:22px;transform:translateX(-50%) rotate(1.5deg);background:rgba(190,170,220,.55)}
+.note h3{font-family:Caveat,'Bradley Hand','Segoe Print','Comic Sans MS',cursive;font-weight:600;font-size:34px;margin:0 0 10px;color:#5a4486}
+.note p{font-family:Caveat,'Bradley Hand','Segoe Print','Comic Sans MS',cursive;font-size:clamp(25px,2.2vw,30px);line-height:1.38;margin:0}
+.cabin{display:block;margin:0 auto 26px;width:100%;max-width:440px}
+.flicker{animation:fl 3s ease-in-out infinite}
+@keyframes fl{0%,100%{opacity:.85}40%{opacity:1}60%{opacity:.7}}
+.smoke{animation:sm 6s ease-in-out infinite}
+@keyframes sm{0%{opacity:0;transform:translateY(0)}30%{opacity:.35}100%{opacity:0;transform:translateY(-26px)}}
+.dots{display:flex;gap:10px;justify-content:center;margin:0 0 26px}
+.dots span{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold)}
+.dots span.lit{background:var(--gold)}
+.obj{font-size:clamp(20px,1.8vw,24px);color:var(--soft);line-height:1.7;margin:0 0 22px}
+.obj span{color:var(--ink)}
+.center{text-align:center}
+p.gold{color:var(--gold);font-size:clamp(24px,2.3vw,31px);font-style:italic;margin:4px 0 30px}
+.sign{display:inline-block;font-family:Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;letter-spacing:.14em;color:var(--gold);border:1px solid #6b5530;border-radius:6px;padding:8px 16px;margin:6px 0 24px}
+.link{background:none;border:0;color:var(--soft);font-family:Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;text-decoration:underline;cursor:pointer;padding:8px 0;margin-top:10px}
+.link:hover,.link:focus-visible{color:var(--gold);outline:none}
+.hint{font-family:Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.08em;color:#6f6a60;margin:14px 0 0;text-align:center}
+.note p{max-width:58ch}
+.n{max-width:42em}
+@media (max-height:820px) and (min-width:641px){main{padding:5vh 32px 5vh}.note{padding:24px 30px 26px;margin:20px 0 18px}.note p{font-size:clamp(22px,1.9vw,26px);line-height:1.32}.btn{padding:12px 18px;margin:9px 0}.n{margin-bottom:12px}}
+@media (max-width:640px){main{padding:56px 20px 60px}.doors{grid-template-columns:1fr}.note{padding:24px 22px 26px}#clock{top:12px;right:14px}}
+@media (prefers-reduced-motion:reduce){.scene{transition:none}.flicker,.smoke{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="clock" aria-hidden="true">4:36</div>
+<main id="app" aria-live="polite"></main>
+
+<script>
+/* =========================================================
+   STORY  ·  all the words live here. edit freely.
+   ========================================================= */
+const STORY = {
+  intro: [
+    "it's late. somewhere past four, when everything goes quiet.",
+    "snow on the trees, and a cabin you don't remember walking to.",
+    "one window is still lit. it looks like someone left it on for you."
+  ],
+  introButton: ["go inside", "the door isn't locked"],
+  introHint: "click, or press enter",
+
+  room: {
+    lead: "it's warm in here.",
+    objects: 'the fire is low and soft. <span>lucifer</span> is asleep in front of it, like he owns the place. on the table there\'s a plate of <span>waffles</span>, still warm, and the whole room smells like them.',
+    doorsLead: "four doors. a note waits behind each one.",
+    trueButton: ["the window", "the snow has stopped"]
+  },
+
+  doors: [
+    {
+      id: "mirror",
+      label: "the door with the covered mirror",
+      hint: "no one has looked yet",
+      lines: [
+        { n: "a mirror with a cloth over it." },
+        { n: "some things start as a joke." },
+        { n: "then one night they quietly stop being one." }
+      ],
+      note: {
+        title: "the first night",
+        text: "remember my first message to you ? asking what my future wife looks like before i fly over to marry you XD i honestly thought you would ignore me or call me weird. instead you went love is blind on me hahah. and then a couple days later you told me your name is olivia and i dont know why but that felt like a big thing to me. future wife started as a joke but its not really a joke anymore is it"
+      }
+    },
+    {
+      id: "records",
+      label: "the door with music behind it",
+      hint: "a song is still playing",
+      lines: [
+        { n: "a record turning very slowly." },
+        { n: "the kind of night where you lose track of time and don't mind at all." },
+        { n: "it's easy to talk in here." }
+      ],
+      note: {
+        title: "stop being perfect",
+        text: "you keep telling me to stop being perfect but im really not lol. idk what it is with you, i can tell you literally anything and it never feels weird. the only thing that makes me shy is the idea of actually talking to you on a call, and thats only because i like you so much and dont wanna mess it up XD so no i wont stop, you stop first"
+      }
+    },
+    {
+      id: "radio",
+      label: "the door with the radio",
+      hint: "it's playing someone you know",
+      lines: [
+        { n: "an old radio crackles, and then it's your voice." },
+        { n: "somewhere on the other side, someone is listening with the volume all the way up." },
+        { n: "he hasn't said anything yet. he's getting there." }
+      ],
+      note: {
+        title: "listening to you",
+        text: "that night i got to listen to you for 2 hours while you yapped and played your horse game, i didnt even care what was happening on the screen. it felt like you were actually here with me for a bit. i still think about your accent ngl, it was one of the first things i noticed about you. now i just gotta be brave enough to talk back"
+      }
+    },
+    {
+      id: "candle",
+      label: "the door with the candle",
+      hint: "a small light that stays on all night",
+      lines: [
+        { n: "a candle, already lit." },
+        { n: "you're always the one keeping a light on for someone." },
+        { n: "this one was for him." }
+      ],
+      note: {
+        title: "you noticed",
+        text: "i didnt say much about how i was feeling but you noticed anyway, and that means more to me than the gift itself. thank you darling. i know we said we would go slow and i still mean it, slowly properly no rush. but i really cant wait for the 29th so we can actually talk whenever we want. puss och kram min duktiga tjej 🖤"
+      }
+    }
+  ],
+
+  ending: {
+    lines: [
+      { n: "the snow has stopped. outside the window there's a little wooden sign." },
+      { sign: "1965 km" },
+      { n: "five hours is suddenly nothing. not yet. but soon." },
+      { n: "the calendar by the door is circled on" },
+      { big: "the 29th" },
+      { timer: "2026-12-29T15:00:00+00:00", done: "he's home. no more waiting." },
+      { n: "and a little further on, in pencil" },
+      { gold: "christmas together next year?" }
+    ],
+    restart: "start again"
+  },
+
+  backButton: "back to the room"
+};
+/* ========================================================= */
+
+const app = document.getElementById('app');
+const seen = new Set();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function lineHTML(l){
+  if (l.n) return `<p class="n">${esc(l.n)}</p>`;
+  if (l.q) return `<p class="q">"${esc(l.q)}"${l.by ? `<small>${esc(l.by)}</small>` : ''}</p>`;
+  if (l.gold) return `<p class="gold">${esc(l.gold)}</p>`;
+  if (l.big) return `<p class="big">${esc(l.big)}</p>`;
+  if (l.timer) return `<div class="timer" data-until="${esc(l.timer)}" data-done="${esc(l.done||'')}" aria-live="off"></div>`;
+  if (l.sign) return `<div class="center"><span class="sign">${esc(l.sign)}</span></div>`;
+  return '';
+}
+
+const cabinSVG = `
+<svg class="cabin" viewBox="0 0 300 170" role="img" aria-label="a small cabin in the snow with one lit window">
+  <defs><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8b86a" stop-opacity=".35"/><stop offset="1" stop-color="#e8b86a" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="246" cy="34" r="12" fill="#e9e2d2" opacity=".85"/>
+  <ellipse cx="150" cy="150" rx="150" ry="22" fill="#1b202c"/>
+  <path d="M28 144 L44 98 L60 144Z M240 144 L258 90 L276 144Z M12 146 L22 118 L32 146Z" fill="#141a22"/>
+  <circle cx="131" cy="115" r="34" fill="url(#glow)"/>
+  <path d="M95 142 V92 H205 V142Z" fill="#20242f"/>
+  <path d="M85 95 L150 52 L215 95Z" fill="#2a2f3c"/>
+  <path d="M85 95 L150 52 L215 95 L208 95 L150 58 L92 95Z" fill="#e9e2d2" opacity=".18"/>
+  <rect x="166" y="64" width="12" height="20" fill="#2a2f3c"/>
+  <circle class="smoke" cx="172" cy="58" r="5" fill="#9aa0ad" opacity=".25"/>
+  <rect class="flicker" x="118" y="104" width="26" height="22" rx="2" fill="#e8b86a"/>
+  <path d="M131 104 V126 M118 115 H144" stroke="#20242f" stroke-width="1.5"/>
+  <rect x="164" y="106" width="22" height="36" rx="2" fill="#141821"/>
+</svg>`;
+
+function render(id){
+  let h = '';
+  if (id === 'intro'){
+    h += cabinSVG + STORY.intro.map(t => lineHTML({n:t})).join('');
+    h += `<button class="btn" data-go="room">${esc(STORY.introButton[0])}<small>${esc(STORY.introButton[1])}</small></button>`;
+    h += `<p class="hint">${esc(STORY.introHint)}</p>`;
+  } else if (id === 'room'){
+    h += `<div class="dots" role="img" aria-label="${seen.size} of 4 notes read">${STORY.doors.map((d,i)=>`<span class="${i<seen.size?'lit':''}"></span>`).join('')}</div>`;
+    h += lineHTML({n:STORY.room.lead});
+    h += `<p class="obj">${STORY.room.objects}</p>`;
+    h += lineHTML({n:STORY.room.doorsLead});
+    h += `<div class="doors">` + STORY.doors.map(d =>
+      `<button class="btn ${seen.has(d.id)?'done':''}" data-door="${d.id}">${esc(d.label)}<small>${esc(d.hint)}</small></button>`).join('') + `</div>`;
+    if (seen.size >= STORY.doors.length)
+      h += `<button class="btn gold" data-go="ending">${esc(STORY.room.trueButton[0])}<small>${esc(STORY.room.trueButton[1])}</small></button>`;
+  } else if (id === 'ending'){
+    h += '<div class="ending">' + STORY.ending.lines.map(lineHTML).join('');
+    h += `<button class="link" data-restart>${esc(STORY.ending.restart)}</button></div>`;
+  } else {
+    const d = STORY.doors.find(x => x.id === id);
+    h += d.lines.map(lineHTML).join('');
+    h += `<div class="note"><h3>${esc(d.note.title)}</h3><p>${esc(d.note.text)}</p></div>`;
+    h += `<button class="btn" data-go="room">${esc(STORY.backButton)}</button>`;
+  }
+  return h;
+}
+
+let timerId = null;
+function startTimers(root){
+  clearInterval(timerId);
+  const els = root.querySelectorAll('.timer'); if (!els.length) return;
+  const upd = () => els.forEach(el => {
+    const left = new Date(el.dataset.until) - Date.now();
+    if (left <= 0){ if (!el.dataset.fin){ el.dataset.fin = 1; el.innerHTML = `<p class="gold">${esc(el.dataset.done)}</p>`; } return; }
+    const s = Math.floor(left/1000), d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), sec = s%60;
+    const u = (v,l) => `<span><b>${String(v).padStart(2,'0')}</b><i>${l}</i></span>`;
+    el.innerHTML = u(d,'days') + u(h,'hours') + u(m,'min') + u(sec,'sec');
+  });
+  upd(); timerId = setInterval(upd, 1000);
+  document.onvisibilitychange = () => { if (!document.hidden) upd(); };
+}
+let current = null;
+let lock = 0;
+function show(id, fromHistory){
+  if (!fromHistory){ try { history[current ? 'pushState' : 'replaceState']({id, seen:[...seen]}, ''); } catch(e){} }
+  lock = Date.now() + 450;
+  const sec = document.createElement('section');
+  sec.className = 'scene on';
+  sec.innerHTML = render(id);
+  app.replaceChildren(sec);
+  requestAnimationFrame(() => requestAnimationFrame(() => sec.classList.add('show')));
+  window.scrollTo(0,0);
+  current = id;
+  stopSnow(id === 'ending');
+  startTimers(sec);
+  sec.tabIndex = -1;
+  if (id === 'ending' || (id !== 'intro' && !usingKeys)) sec.focus({preventScroll:true});
+  else { const first = sec.querySelector('button'); if (first) first.focus({preventScroll:true}); }
+}
+var usingKeys = false;
+addEventListener('keydown', e => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') usingKeys = true; });
+addEventListener('mousedown', () => { usingKeys = false; });
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || Date.now() < lock) return;
+  if (b.dataset.door){ seen.add(b.dataset.door); return show(b.dataset.door); }
+  if (b.hasAttribute('data-restart')){ seen.clear(); return show('intro'); }
+  if (b.dataset.go) show(b.dataset.go);
+});
+
+/* snow */
+const c = document.getElementById('snow'), x = c.getContext('2d');
+let W, H, flakes = [], calm = false;
+function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+size(); addEventListener('resize', () => { size(); if (reduce) draw(); });
+for (let i = 0; i < 110; i++) flakes.push({x:Math.random()*innerWidth, y:Math.random()*innerHeight, r:Math.random()*1.9+.5, s:Math.random()*.45+.2, d:Math.random()*Math.PI*2});
+function draw(){ x.clearRect(0,0,W,H); x.fillStyle = 'rgba(239,230,214,.55)'; for (const p of flakes){ x.beginPath(); x.arc(p.x,p.y,p.r,0,7); x.fill(); } }
+function tick(){
+  for (const p of flakes){
+    if (calm){ p.s = Math.max(0, p.s - 0.004); }
+    p.y += p.s; p.d += .01; p.x += Math.sin(p.d) * .25 * (p.s > 0 ? 1 : 0);
+    if (p.y > H && !calm){ p.y = -4; p.x = Math.random()*W; }
+  }
+  draw(); requestAnimationFrame(tick);
+}
+function stopSnow(on){
+  calm = on; c.classList.toggle('calm', on);
+  if (!on) flakes.forEach(p => { if (p.s < .2) p.s = Math.random()*.45+.2; });
+}
+if (reduce) draw(); else tick();
+
+addEventListener('popstate', e => {
+  const st = e.state; if (!st || !st.id) return;
+  if (Array.isArray(st.seen)) st.seen.forEach(d => seen.add(d));
+  if (st.id === 'ending' && seen.size < STORY.doors.length) return show('room', true);
+  show(st.id, true);
+});
+show('intro');
+</script>
+</body>
+</html>
