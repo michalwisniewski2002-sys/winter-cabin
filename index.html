@@ -457,7 +457,7 @@ function render(id){
     h += `<button class="btn" data-go="room">${esc(STORY.backButton)}</button>`;
   } else if (id === 'ending'){
     h += '<div class="ending">' + STORY.ending.lines.map(lineHTML).join('');
-    h += `<button class="link" data-restart>${esc(STORY.ending.restart)}</button><p class="credit">music: snowfall by scott buckley (cc-by 4.0)</p></div>`;
+    h += `<button class="link" data-restart>${esc(STORY.ending.restart)}</button><p class="credit">music: midvinter by scott buckley (cc-by 4.0)</p></div>`;
   } else {
     const d = STORY.doors.find(x => x.id === id);
     h += d.lines.map(lineHTML).join('');
@@ -570,11 +570,11 @@ document.addEventListener('click',function(e){
  else t=(a==='boop'?BOOP:WAFFLE)[n%4];
  m.textContent=t;heartAt(b.parentNode);},true);
 show('intro');
-(function(){var a=new Audio('https://www.scottbuckley.com.au/library/wp-content/uploads/2018/12/sb_snowfall.mp3');a.loop=true;a.preload='none';a.volume=0;
+(function(){var a=new Audio('https://www.scottbuckley.com.au/library/wp-content/uploads/2021/12/Midvinter.mp3');a.loop=true;a.preload='none';a.volume=0;
 var b=document.getElementById('mute'),off=false,started=false,fadeT;try{off=localStorage.getItem('cabinMusic')==='off'}catch(e){}
 function label(){b.textContent=off?'♪ music off':'♪ music on';}
 function fade(to){clearInterval(fadeT);fadeT=setInterval(function(){var v=a.volume+(to>a.volume?.02:-.02);if(Math.abs(to-a.volume)<=.02){a.volume=to;clearInterval(fadeT);if(to===0)a.pause();}else a.volume=Math.max(0,Math.min(1,v));},120);}
-function play(){if(off)return;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});started=true;fade(.35);}
+function play(){if(off)return;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});started=true;fade(.1);}
 function first(){if(!started)play();}
 document.addEventListener('click',function(e){if(e.target===b)return;first();},true);
 document.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')first();},true);
