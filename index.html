@@ -147,8 +147,8 @@ body.d29 .cabin .moon{fill:#f4b25c;opacity:1}
 .lucibtn .pathrt{bottom:auto;top:20px}
 .sleepbtn{background:none;border:0;padding:0;cursor:pointer;position:relative;display:inline-block;margin:-6px 0 8px}
 .sleepbtn:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}
-.sleepcat{width:230px;display:block}
-.sleepcat .breathe{transform-origin:90px 86px;animation:breathe 3.6s ease-in-out infinite}
+.sleepcat{width:240px;display:block}
+.sleepcat .breathe{transform-origin:100px 112px;animation:breathe 3.6s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.04)}}
 .sleepcat .zz{font-family:Caveat,cursive;font-size:16px;fill:#bdb19d;animation:zz 3s ease-in-out infinite}
 .sleepcat .z2{font-size:12px;animation-delay:1.5s}
@@ -316,7 +316,7 @@ const LUCI = {
 };
 const PAT_AWAKE = ["he chirps at you, then goes straight back to watching the window","he leans into your hand but keeps his eyes on the snow","he taps the glass with one paw. someone's coming, apparently","he purrs, but he's clearly on lookout duty","he does a slow blink at you. that's cat for i love you","he hops down, does one lap of the room, and hops back up","he meows at the window like it owes him something"];
 
-const SHOW_SLEEP = false;
+const SHOW_SLEEP = true;
 const app = document.getElementById('app');
 const seen = new Set();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -413,28 +413,26 @@ function render(id){
     h += `<div class="dots" role="img" aria-label="${seen.size} of 4 notes read">${STORY.doors.map((d,i)=>`<span class="${i<seen.size?'lit':''}"></span>`).join('')}</div>`;
     h += lineHTML({n:STORY.room.lead});
     { const st = stage(); h += `<p class="obj">${st === 'awake' ? LUCI.awake : (st === 'base' ? STORY.room.objects : LUCI.d29)}</p>`; }
-    if (SHOW_SLEEP && stage() !== 'base') h += `<div class="center"><button class="sleepbtn" data-act="pat" type="button" aria-label="pat lucifer, asleep by the fire"><svg class="sleepcat" viewBox="0 0 170 96" aria-hidden="true">
-<defs><radialGradient id="fireg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e88a2e" stop-opacity=".28"/><stop offset="1" stop-color="#e88a2e" stop-opacity="0"/></radialGradient>
-<linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a33"/><stop offset=".45" stop-color="#15151b"/><stop offset="1" stop-color="#0e0e12"/></linearGradient></defs>
-<ellipse cx="85" cy="70" rx="85" ry="26" fill="url(#fireg)"/>
-<ellipse cx="86" cy="84" rx="60" ry="7" fill="#000" opacity=".35"/>
+    if (SHOW_SLEEP && stage() !== 'base') h += `<div class="center"><button class="sleepbtn" data-act="pat" type="button" aria-label="pat lucifer, asleep by the fire" title="pat him"><svg class="sleepcat" viewBox="0 0 200 124" aria-hidden="true">
+<defs><radialGradient id="fireg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e88a2e" stop-opacity=".26"/><stop offset="1" stop-color="#e88a2e" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="100" cy="96" rx="100" ry="30" fill="url(#fireg)"/>
+<ellipse cx="100" cy="108" rx="80" ry="8" fill="#000" opacity=".35"/>
 <g class="breathe">
-<path d="M40 74 C34 50 58 32 90 32 C124 32 144 48 140 70 C138 82 120 86 86 86 C58 86 42 84 40 74Z" fill="url(#fur)" stroke="#e8a060" stroke-opacity=".35" stroke-width="1.2"/>
-<path d="M112 38 C128 40 140 52 138 66" stroke="#e8a060" stroke-opacity=".25" stroke-width="1.5" fill="none"/>
-<path d="M44 46 L42 30 L54 40Z M68 40 L74 26 L78 41Z" fill="#17171d" stroke="#e8a060" stroke-opacity=".3" stroke-width="1"/>
-<path d="M46 43 L45 34 L51 40Z M71 39 L74 31 L76 40Z" fill="#4a3038"/>
-<ellipse cx="60" cy="58" rx="21" ry="17" fill="url(#fur)" stroke="#e8a060" stroke-opacity=".3" stroke-width="1"/>
-<path d="M55 72 C56 66 66 66 67 72 C66 80 56 80 55 72Z" fill="#ece6da"/>
-<ellipse cx="57.5" cy="65.5" rx="3.6" ry="3" fill="#ece6da"/><ellipse cx="64.5" cy="65.5" rx="3.6" ry="3" fill="#ece6da"/>
-<path d="M59.6 62.4 L62.4 62.4 L61 64.2Z" fill="#d59aa5"/>
-<path d="M49 56 Q53 59 57 56 M63 56 Q67 59 71 56" stroke="#ece6da" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".9"/>
-<ellipse cx="80" cy="79" rx="8" ry="4.5" fill="#ece6da"/><ellipse cx="93" cy="80" rx="7" ry="4" fill="#ece6da"/>
-<path d="M138 68 C140 86 108 92 84 88 C70 86 62 84 56 80" stroke="#15151b" stroke-width="10" fill="none" stroke-linecap="round"/>
-<path d="M138 70 C138 84 110 90 86 86" stroke="#e8a060" stroke-opacity=".3" stroke-width="1" fill="none"/>
+<path d="M30 104 C26 70 60 56 100 58 C146 60 178 74 172 102 C170 110 150 112 100 112 C60 112 32 112 30 104Z" fill="#15151b" stroke="#e8a060" stroke-opacity=".35" stroke-width="1.2"/>
+<path class="tl" d="M168 98 C186 96 190 80 178 72" stroke="#15151b" stroke-width="9" fill="none" stroke-linecap="round"/>
+<ellipse cx="84" cy="104" rx="13" ry="6" fill="#ece6da"/><ellipse cx="114" cy="104" rx="13" ry="6" fill="#ece6da"/>
+<path d="M66 40 L62 12 L84 30Z M134 40 L138 12 L116 30Z" fill="#15151b" stroke="#e8a060" stroke-opacity=".3"/>
+<path d="M69 34 L66 19 L79 30Z M131 34 L134 19 L121 30Z" fill="#4a3038"/>
+<ellipse cx="100" cy="66" rx="38" ry="34" fill="#15151b" stroke="#e8a060" stroke-opacity=".3"/>
+<path d="M99 58 L97.5 76 L102.5 76 L101 58Z" fill="#ece6da" opacity=".8"/>
+<path d="M86 84 C86 76 96 74 100 78 C104 74 114 76 114 84 C114 98 86 98 86 84Z" fill="#ece6da"/>
+<path d="M96.5 79 L103.5 79 L100 83Z" fill="#d59aa5"/>
+<path d="M78 66 Q85 71 92 66 M108 66 Q115 71 122 66" stroke="#ece6da" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path d="M86 84 L48 78 M86 87 L50 90 M114 84 L152 78 M114 87 L150 90" stroke="#fff" stroke-width=".7" opacity=".7"/>
 </g>
-<text class="zz" x="78" y="28">z</text><text class="zz z2" x="88" y="18">z</text>
+<text class="zz" x="140" y="30">z</text><text class="zz z2" x="150" y="18">z</text>
 </svg></button></div>`;
-    h += `<div class="patwrap"><button class="pat" id="pat" data-act="pat" type="button">pat lucifer ♥</button> <button class="pat" data-act="boop" type="button">boop his nose</button> <button class="pat" data-act="waffle" type="button">give him a bit of waffle</button> <button class="pat" data-act="log" type="button">put a log on the fire</button><br><span class="patmsg" id="patmsg" aria-live="polite"></span></div>`;
+    h += `<div class="patwrap"><button class="pat" data-act="boop" type="button">boop his nose</button> <button class="pat" data-act="waffle" type="button">give him a bit of waffle</button> <button class="pat" data-act="log" type="button">put a log on the fire</button><br><span class="patmsg" id="patmsg" aria-live="polite">${SHOW_SLEEP && stage() !== 'base' ? '(click him to give him a pat)' : ''}</span></div>`;
     h += lineHTML({n:STORY.room.doorsLead});
     h += `<div class="doors">` + STORY.doors.map(d =>
       `<button class="btn ${seen.has(d.id)?'done':''}" data-door="${d.id}">${esc(d.label)}<small>${esc(d.hint)}</small></button>`).join('') + `</div>`;
