@@ -107,7 +107,8 @@ transform:rotate(-.8deg);animation:unroll 1.1s ease-out both}
 .pat{background:transparent;border:1px solid #6b5530;color:var(--gold);font-family:Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.08em;padding:7px 14px;border-radius:18px;cursor:pointer;transition:background .25s}
 .pat:hover,.pat:focus-visible{background:rgba(232,184,106,.12);outline:none}
 .pat:active{transform:scale(.96)}
-.patmsg{display:inline-block;margin-left:14px;font-style:italic;color:var(--soft);font-size:clamp(17px,1.5vw,20px)}
+.patwrap .pat{margin:0 6px 8px 0}
+.patmsg{display:inline-block;margin-left:2px;font-style:italic;color:var(--soft);font-size:clamp(17px,1.5vw,20px)}
 .pathrt{position:absolute;bottom:30px;color:#d9667f;font-size:20px;pointer-events:none;animation:rise 1.4s ease-out forwards}
 @keyframes rise{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-60px)}}
 @media (prefers-reduced-motion:reduce){.pathrt{animation:none;opacity:0}}
@@ -134,6 +135,15 @@ body.d29 .cabin .moon{fill:#f4b25c;opacity:1}
 .luci .tail{transform-origin:84px 100px;animation:sway 3.5s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
 @media (prefers-reduced-motion:reduce){.luci .tail{animation:none}}
+.lucibtn{background:none;border:0;padding:0;cursor:pointer;position:relative}
+.lucibtn:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}
+.luci .es{opacity:0}
+.luci.blink .eo{animation:eoc 2.4s ease-in-out}
+.luci.blink .es{animation:esc 2.4s ease-in-out}
+@keyframes eoc{0%,100%{opacity:1}25%,70%{opacity:0}}
+@keyframes esc{0%,100%{opacity:0}25%,70%{opacity:.85}}
+.lucimsg{font-style:italic;color:var(--soft);font-size:clamp(17px,1.5vw,20px);margin:2px 0 14px;min-height:1.4em}
+.lucibtn .pathrt{bottom:auto;top:20px}
 .btn.locked{opacity:.4;cursor:default;border-style:dashed}
 .btn.locked:hover{border-color:var(--line);background:transparent}
 .journey svg{width:100%;display:block;overflow:visible}
@@ -298,7 +308,7 @@ function lineHTML(l){
   }
   if (l.luci){
     if (stage() === 'base') return '';
-    return `<div class="center"><svg class="luci" viewBox="0 0 140 118" role="img" aria-label="lucifer, a black cat with a white chin and chest, sitting on the windowsill">
+    return `<div class="center"><button class="lucibtn" type="button" aria-label="pat lucifer"><svg class="luci" viewBox="0 0 140 118" role="img" aria-label="lucifer, a black cat with a white chin and chest, sitting on the windowsill">
   <rect x="0" y="106" width="140" height="8" rx="2" fill="#3a2e22"/>
   <path class="tail" d="M84 100 C112 102 120 84 110 70" stroke="#121217" stroke-width="8" fill="none" stroke-linecap="round"/>
   <ellipse cx="62" cy="82" rx="27" ry="25" fill="#121217"/>
@@ -307,10 +317,10 @@ function lineHTML(l){
   <circle cx="62" cy="42" r="21" fill="#121217"/>
   <path d="M62 44 C54 44 50 52 52 58 C53 66 52 74 55 86 C58 98 66 98 69 86 C72 74 71 66 72 58 C74 52 70 44 62 44Z" fill="#ece6da"/>
   <path d="M60 46 L64 46 L62 49Z" fill="#c98a96"/>
-  <path d="M50 40 Q54 43 58 40 M66 40 Q70 43 74 40" stroke="#ece6da" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>
+  <g class="eo"><ellipse cx="54" cy="39" rx="3.6" ry="3" fill="#e8b86a"/><ellipse cx="70" cy="39" rx="3.6" ry="3" fill="#e8b86a"/><ellipse cx="54" cy="39" rx="1" ry="2.6" fill="#121217"/><ellipse cx="70" cy="39" rx="1" ry="2.6" fill="#121217"/></g><path class="es" d="M50 40 Q54 43 58 40 M66 40 Q70 43 74 40" stroke="#ece6da" stroke-width="1.4" fill="none" stroke-linecap="round"/>
   <path d="M52 51 L30 48 M52 53 L31 55 M72 51 L94 48 M72 53 L93 55" stroke="#ece6da" stroke-width=".7" opacity=".6"/>
   <ellipse cx="53" cy="104" rx="7" ry="4" fill="#ece6da"/><ellipse cx="71" cy="104" rx="7" ry="4" fill="#ece6da"/>
-</svg></div><p class="n">lucifer hops up onto the windowsill next to you and presses his nose to the glass. he's watching the snow with you now.</p>`;
+</svg></button><p class="lucimsg" aria-live="polite">(click him)</p></div><p class="n">lucifer hops up onto the windowsill next to you and presses his nose to the glass. he's watching the snow with you now.</p>`;
   }
   if (l.journey){
     if (now() < T.d29) return '';
@@ -367,7 +377,7 @@ function render(id){
     h += `<div class="dots" role="img" aria-label="${seen.size} of 4 notes read">${STORY.doors.map((d,i)=>`<span class="${i<seen.size?'lit':''}"></span>`).join('')}</div>`;
     h += lineHTML({n:STORY.room.lead});
     { const st = stage(); h += `<p class="obj">${st === 'awake' ? LUCI.awake : (st === 'base' ? STORY.room.objects : LUCI.d29)}</p>`; }
-    h += `<div class="patwrap"><button class="pat" id="pat" type="button">pat lucifer ♥</button><span class="patmsg" id="patmsg" aria-live="polite"></span></div>`;
+    h += `<div class="patwrap"><button class="pat" id="pat" data-act="pat" type="button">pat lucifer ♥</button> <button class="pat" data-act="boop" type="button">boop his nose</button> <button class="pat" data-act="waffle" type="button">give him a bit of waffle</button><br><span class="patmsg" id="patmsg" aria-live="polite"></span></div>`;
     h += lineHTML({n:STORY.room.doorsLead});
     h += `<div class="doors">` + STORY.doors.map(d =>
       `<button class="btn ${seen.has(d.id)?'done':''}" data-door="${d.id}">${esc(d.label)}<small>${esc(d.hint)}</small></button>`).join('') + `</div>`;
@@ -477,10 +487,21 @@ addEventListener('popstate', e => {
 });
 
 var PAT_LINES=["he purrs, very quietly, like it's a secret","he stretches one paw towards you and goes back to sleep","he headbutts your hand. that means more please","he rolls onto his back. it's a trap. it's always a trap","his tail flicks once. you are allowed to stay","he opens one eye, decides you're okay, and closes it again","the purring gets louder. the fire crackles along"];
-var patN=0;
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#pat');if(!b)return;e.stopPropagation();
-var L=stage()==='base'?PAT_LINES:PAT_AWAKE;var m=document.getElementById('patmsg');m.textContent=L[patN%L.length]+(patN>=L.length?" ("+(patN+1)+" pats)":"");patN++;
-var h=document.createElement('span');h.className='pathrt';h.textContent='♥';h.style.left=(30+Math.random()*40)+'%';b.parentNode.appendChild(h);setTimeout(function(){h.remove()},1400);},true);
+var BOOP=["boop. he sneezes, looks offended, then headbutts you anyway","boop. his ears go flat for one second. then he purrs","boop. he boops you back with his whole face","boop. he blinks at you like you've lost your mind"];
+var WAFFLE=["he sniffs the waffle, judges you, then eats it anyway","he takes the waffle very politely. then he wants another","he licks the syrup off and leaves the actual waffle. classic","he steals the whole plate when you're not looking"];
+var WIN=["he slow blinks at you. that's cat for i love you","he presses his head into your hand and fogs up the window a bit","he leans his whole weight on your arm and refuses to move","he looks at you, then back at the snow. you're allowed to stay","he purrs so loud the glass hums","he puts one white paw on your hand. very serious business"];
+var actN={pat:0,boop:0,waffle:0},winN=0;
+function heartAt(el){var h=document.createElement('span');h.className='pathrt';h.textContent='♥';h.style.left=(30+Math.random()*40)+'%';el.appendChild(h);setTimeout(function(){h.remove()},1400);}
+document.addEventListener('click',function(e){
+ var w=e.target.closest&&e.target.closest('.lucibtn');
+ if(w){e.stopPropagation();var sv=w.querySelector('.luci');sv.classList.remove('blink');void sv.offsetWidth;sv.classList.add('blink');
+  var mm=w.parentNode.querySelector('.lucimsg');mm.textContent=WIN[winN%WIN.length];winN++;heartAt(w);return;}
+ var b=e.target.closest&&e.target.closest('[data-act]');if(!b)return;e.stopPropagation();
+ var a=b.dataset.act,n=actN[a]++,m=document.getElementById('patmsg'),t;
+ if(a==='pat'){var L=stage()==='base'?PAT_LINES:PAT_AWAKE;
+   t=n===9?"he gets up, trots off, and comes back with a tiny toy mouse. he drops it at your feet. a gift":n===24?"25 pats. he has decided you live here now":L[n%L.length]+(n>=L.length?" ("+(n+1)+" pats)":"");}
+ else t=(a==='boop'?BOOP:WAFFLE)[n%4];
+ m.textContent=t;heartAt(b.parentNode);},true);
 show('intro');
 (function(){var W={
  awake:["back again ? ♥",null,null,"see you on the 29th 🖤 ps. someone in the cabin woke up today and wants to sit with you"],
