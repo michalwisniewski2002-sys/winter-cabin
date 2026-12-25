@@ -166,6 +166,13 @@ body.d29 .cabin .moon{fill:#f4b25c;opacity:1}
 #toast.on{opacity:1}
 @media (max-width:640px){.parch{padding:30px 24px 22px;max-height:86vh;overflow-y:auto}.parch p{font-size:21px;line-height:1.3;margin-bottom:10px}.parch .hey{font-size:27px}.parch .close{margin-top:10px}
 .journey{margin:0 0 18px}.journey svg{overflow:hidden}.journey text{font-size:15px}.sleepcat{width:200px}}
+#music{position:fixed;left:16px;bottom:12px;z-index:3;display:flex;align-items:center;gap:10px;font-family:Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.06em}
+#music a{color:#5d5950;text-decoration:none}#music a:hover{color:var(--soft)}
+#mute{background:rgba(13,16,23,.7);border:1px solid #3a3528;color:var(--gold);border-radius:14px;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer}
+#mute:hover,#mute:focus-visible{border-color:var(--gold);outline:none}
+@media (max-width:640px){#music a{display:none}}
+.credit{font-family:Inter,-apple-system,sans-serif;font-size:10px;letter-spacing:.06em;color:#3a3830;margin:28px 0 0}
+#mute{opacity:.55}#mute:hover,#mute:focus-visible{opacity:1}
 .btn.locked{opacity:.4;cursor:default;border-style:dashed}
 .btn.locked:hover{border-color:var(--line);background:transparent}
 .journey svg{width:100%;display:block;overflow:visible}
@@ -200,6 +207,7 @@ body.d29 .cabin .moon{fill:#f4b25c;opacity:1}
 <div id="fireglow" aria-hidden="true"></div>
 <button id="star" type="button" aria-label="a shooting star, make a wish"></button>
 <div id="toast" aria-live="polite"></div>
+<div id="music"><button id="mute" type="button" aria-label="music on or off">♪ music on</button></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="clock" aria-hidden="true"></div>
 <main id="app" aria-live="polite"></main>
@@ -449,7 +457,7 @@ function render(id){
     h += `<button class="btn" data-go="room">${esc(STORY.backButton)}</button>`;
   } else if (id === 'ending'){
     h += '<div class="ending">' + STORY.ending.lines.map(lineHTML).join('');
-    h += `<button class="link" data-restart>${esc(STORY.ending.restart)}</button></div>`;
+    h += `<button class="link" data-restart>${esc(STORY.ending.restart)}</button><p class="credit">music: snowfall by scott buckley (cc-by 4.0)</p></div>`;
   } else {
     const d = STORY.doors.find(x => x.id === id);
     h += d.lines.map(lineHTML).join('');
@@ -562,6 +570,16 @@ document.addEventListener('click',function(e){
  else t=(a==='boop'?BOOP:WAFFLE)[n%4];
  m.textContent=t;heartAt(b.parentNode);},true);
 show('intro');
+(function(){var a=new Audio('https://www.scottbuckley.com.au/library/wp-content/uploads/2018/12/sb_snowfall.mp3');a.loop=true;a.preload='none';a.volume=0;
+var b=document.getElementById('mute'),off=false,started=false,fadeT;try{off=localStorage.getItem('cabinMusic')==='off'}catch(e){}
+function label(){b.textContent=off?'♪ music off':'♪ music on';}
+function fade(to){clearInterval(fadeT);fadeT=setInterval(function(){var v=a.volume+(to>a.volume?.02:-.02);if(Math.abs(to-a.volume)<=.02){a.volume=to;clearInterval(fadeT);if(to===0)a.pause();}else a.volume=Math.max(0,Math.min(1,v));},120);}
+function play(){if(off)return;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});started=true;fade(.35);}
+function first(){if(!started)play();}
+document.addEventListener('click',function(e){if(e.target===b)return;first();},true);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')first();},true);
+b.addEventListener('click',function(){off=!off;try{localStorage.setItem('cabinMusic',off?'off':'on')}catch(e){}label();if(off)fade(0);else play();});
+label();})();
 (function(){var ck=document.getElementById('clock');function t(){try{ck.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'}).format(new Date(now()));}catch(e){ck.textContent='';}}t();setInterval(t,15000);})();
 (function(){if(reduce)return;var st=document.getElementById('star'),toast=document.getElementById('toast'),wishes=0,tt;
 try{wishes=+localStorage.getItem('cabinWishes')||0}catch(e){}
