@@ -144,6 +144,15 @@ body.d29 .cabin .moon{fill:#f4b25c;opacity:1}
 @keyframes esc{0%,100%{opacity:0}25%,70%{opacity:.85}}
 .lucimsg{font-style:italic;color:var(--soft);font-size:clamp(17px,1.5vw,20px);margin:2px 0 14px;min-height:1.4em}
 .lucibtn .pathrt{bottom:auto;top:20px}
+.sleepbtn{background:none;border:0;padding:0;cursor:pointer;position:relative;display:inline-block;margin:-6px 0 8px}
+.sleepbtn:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}
+.sleepcat{width:220px;display:block}
+.sleepcat .breathe{transform-origin:110px 82px;animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.04)}}
+.sleepcat .zz{font-family:Caveat,cursive;font-size:16px;fill:#bdb19d;animation:zz 3s ease-in-out infinite}
+.sleepcat .z2{font-size:12px;animation-delay:1.5s}
+@keyframes zz{0%{opacity:0;transform:translate(0,4px)}40%{opacity:.8}100%{opacity:0;transform:translate(6px,-8px)}}
+@media (prefers-reduced-motion:reduce){.sleepcat .breathe,.sleepcat .zz{animation:none}}
 .btn.locked{opacity:.4;cursor:default;border-style:dashed}
 .btn.locked:hover{border-color:var(--line);background:transparent}
 .journey svg{width:100%;display:block;overflow:visible}
@@ -287,8 +296,8 @@ const stage = () => { const t = now(); return t >= T.home ? 'home' : t >= T.trai
 if (now() >= T.d29) document.body.classList.add('d29');
 
 const LUCI = {
-  awake: 'the fire is low and soft. <span>lucifer</span> is awake for once, sat on the windowsill staring at the snow like he\'s waiting for someone. on the table there\'s a plate of <span>waffles</span>, still warm, and the whole room smells like them.',
-  d29: 'the fire is crackling. <span>lucifer</span> is sat by the door with his tail wrapped round his paws. he knows something is happening today. on the table there\'s a plate of <span>waffles</span>, still warm, and the whole room smells like them.'
+  awake: 'the fire is low and soft. <span>lucifer</span> is curled up asleep in front of it, one ear twitching like he\'s dreaming about something. later he\'ll want the window seat. on the table there\'s a plate of <span>waffles</span>, still warm, and the whole room smells like them.',
+  d29: 'the fire is crackling. <span>lucifer</span> is curled up in front of it, but he keeps lifting his head towards the door. he knows something is happening today. on the table there\'s a plate of <span>waffles</span>, still warm, and the whole room smells like them.'
 };
 const PAT_AWAKE = ["he chirps at you, then goes straight back to watching the window","he leans into your hand but keeps his eyes on the snow","he taps the glass with one paw. someone's coming, apparently","he purrs, but he's clearly on lookout duty","he does a slow blink at you. that's cat for i love you","he hops down, does one lap of the room, and hops back up","he meows at the window like it owes him something"];
 
@@ -377,6 +386,18 @@ function render(id){
     h += `<div class="dots" role="img" aria-label="${seen.size} of 4 notes read">${STORY.doors.map((d,i)=>`<span class="${i<seen.size?'lit':''}"></span>`).join('')}</div>`;
     h += lineHTML({n:STORY.room.lead});
     { const st = stage(); h += `<p class="obj">${st === 'awake' ? LUCI.awake : (st === 'base' ? STORY.room.objects : LUCI.d29)}</p>`; }
+    if (stage() !== 'base') h += `<div class="center"><button class="sleepbtn" data-act="pat" type="button" aria-label="pat lucifer, asleep by the fire"><svg class="sleepcat" viewBox="0 0 200 92" aria-hidden="true">
+<ellipse cx="100" cy="80" rx="96" ry="12" fill="#e88a2e" opacity=".10"/><ellipse cx="100" cy="82" rx="74" ry="8" fill="#3a2a22" opacity=".7"/>
+<g class="breathe"><path d="M150 72 C176 70 178 50 160 46" stroke="#121217" stroke-width="9" fill="none" stroke-linecap="round"/>
+<ellipse cx="112" cy="62" rx="46" ry="20" fill="#121217"/>
+<path d="M60 44 L56 26 L70 38Z M84 42 L88 25 L76 37Z" fill="#121217"/><path d="M61 41 L59 31 L67 38Z M83 40 L85 30 L78 37Z" fill="#3a2a30"/>
+<ellipse cx="72" cy="56" rx="19" ry="16" fill="#121217"/>
+<path d="M64 60 C66 70 80 72 86 64 C82 76 64 76 60 66Z" fill="#ece6da"/><path d="M71 62 L74 62 L72.5 64Z" fill="#c98a96"/>
+<path d="M62 52 Q66 55 70 52 M75 52 Q79 55 83 52" stroke="#ece6da" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".85"/>
+<ellipse cx="66" cy="76" rx="8" ry="4" fill="#ece6da"/><ellipse cx="81" cy="77" rx="8" ry="4" fill="#ece6da"/>
+<path d="M88 78 C110 84 140 82 150 72" stroke="#121217" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+<text class="zz" x="92" y="30">z</text><text class="zz z2" x="100" y="20">z</text>
+</svg></button></div>`;
     h += `<div class="patwrap"><button class="pat" id="pat" data-act="pat" type="button">pat lucifer ♥</button> <button class="pat" data-act="boop" type="button">boop his nose</button> <button class="pat" data-act="waffle" type="button">give him a bit of waffle</button><br><span class="patmsg" id="patmsg" aria-live="polite"></span></div>`;
     h += lineHTML({n:STORY.room.doorsLead});
     h += `<div class="doors">` + STORY.doors.map(d =>
@@ -498,7 +519,7 @@ document.addEventListener('click',function(e){
   var mm=w.parentNode.querySelector('.lucimsg');mm.textContent=WIN[winN%WIN.length];winN++;heartAt(w);return;}
  var b=e.target.closest&&e.target.closest('[data-act]');if(!b)return;e.stopPropagation();
  var a=b.dataset.act,n=actN[a]++,m=document.getElementById('patmsg'),t;
- if(a==='pat'){var L=stage()==='base'?PAT_LINES:PAT_AWAKE;
+ if(a==='pat'){var L=PAT_LINES;
    t=n===9?"he gets up, trots off, and comes back with a tiny toy mouse. he drops it at your feet. a gift":n===24?"25 pats. he has decided you live here now":L[n%L.length]+(n>=L.length?" ("+(n+1)+" pats)":"");}
  else t=(a==='boop'?BOOP:WAFFLE)[n%4];
  m.textContent=t;heartAt(b.parentNode);},true);
