@@ -198,7 +198,7 @@ body.d29 .cabin .moon{fill:#f4b25c;opacity:1}
     <p class="hey" id="wHey">back again ? ♥</p>
     <p id="w1">thank you for coming back here so often darling. its only a little cabin in the snow, but seeing how much you love it makes me so happy.</p>
     <p id="w2">you make my days so much better, even from 1965 km away. and yes... i check that timer just as much as you do</p>
-    <p id="w3">see you on the 29th 🖤</p>
+    <p id="w3">not long till the 29th 🖤</p>
     <p id="w4" class="visits" hidden></p>
     <button class="close" id="welcomeClose">into the cabin</button>
   </div>
@@ -295,7 +295,7 @@ const STORY = {
     lines: [
       { n: "the snow has stopped. outside the window there's a little wooden sign." },
       { sign: "1965 km" },
-      { n: "five hours is suddenly nothing. not yet. but soon." },
+      { n: "it doesn't feel that far anymore." },
       { n: "the calendar by the door is circled on" },
       { big: "the 29th" },
       { timer: "2026-12-29T15:00:00+00:00", done: "he's home. no more waiting." },
@@ -304,7 +304,7 @@ const STORY = {
       { n: "and a little further on, in pencil" },
       { gold: "christmas together next year?" },
       { heart: true },
-      { ps: "ps. lucifer is keeping your spot by the fire warm until then. and i saved you a waffle" }
+      { ps: "ps. lucifer is keeping your spot by the fire warm. and i saved you a waffle" }
     ],
     restart: "start again"
   },
@@ -322,7 +322,7 @@ if (now() >= T.d29) document.body.classList.add('d29');
 
 const LUCI = {
   awake: 'the fire is low and soft. <span>lucifer</span> is curled up asleep in front of it, one ear twitching like he\'s dreaming about something. later he\'ll want the window seat. on the table there\'s a plate of <span>waffles</span>, still warm, and the whole room smells like them.',
-  d29: 'the fire is crackling. <span>lucifer</span> is curled up in front of it, but he keeps lifting his head towards the door. he knows something is happening today. on the table there\'s a plate of <span>waffles</span>, still warm, and the whole room smells like them.'
+  d29: 'the fire is crackling. <span>lucifer</span> is curled up in front of it, but he keeps glancing at the clock. he knows today\'s the day. on the table there\'s a plate of <span>waffles</span>, still warm, and the whole room smells like them.'
 };
 const PAT_AWAKE = ["he chirps at you, then goes straight back to watching the window","he leans into your hand but keeps his eyes on the snow","he taps the glass with one paw. someone's coming, apparently","he purrs, but he's clearly on lookout duty","he does a slow blink at you. that's cat for i love you","he hops down, does one lap of the room, and hops back up","he meows at the window like it owes him something"];
 
@@ -407,10 +407,6 @@ function cabinSVG(){
   const w = 2 + day*1.6;
   let extra = `<path d="M85 95 L150 52 L215 95" stroke="#e9e2d2" stroke-opacity=".8" stroke-width="${w}" fill="none" stroke-linejoin="round"/>`
     + `<ellipse cx="102" cy="143" rx="${10+day*4}" ry="${2+day*1.2}" fill="#e9e2d2" opacity=".22"/><ellipse cx="200" cy="143" rx="${8+day*4}" ry="${2+day*1.2}" fill="#e9e2d2" opacity=".22"/>`;
-  if (now() >= T.d29){
-    const pts = [[52,168],[64,165],[76,163],[88,160],[100,158],[112,156],[124,154],[136,152],[148,150],[159,148],[169,146]];
-    extra += pts.map((p,i)=>`<ellipse cx="${p[0]}" cy="${p[1]+(i%2?2:-1)}" rx="2.6" ry="1.4" fill="#0f131b" opacity=".9"/>`).join('');
-  }
   return cabinSVG0.replace('</svg>', extra + '</svg>');
 }
 function render(id){
@@ -452,7 +448,7 @@ function render(id){
   } else if (id === 'station'){
     const st = stage();
     h += lineHTML({n:"you follow the little path down through the trees until you reach a tiny station."});
-    h += lineHTML({n: st === 'home' ? "the platform is empty now. the board just says arrived." : "there's only one train on the board today. it's his."});
+    h += lineHTML({n: st === 'home' ? "the platform is empty now. the board just says arrived." : "there's only one train on the board today. it's his, taking him home."});
     h += '<div class="ending">' + lineHTML({timer:"2026-12-29T15:00:00+00:00", done:"he's home. no more waiting."}) + lineHTML({journey:true}) + '</div>';
     h += `<button class="btn" data-go="room">${esc(STORY.backButton)}</button>`;
   } else if (id === 'ending'){
@@ -592,10 +588,10 @@ setTimeout(go,9000);})();
 (function(){var n=0;try{n=(+localStorage.getItem('cabinVisits')||0)+1;localStorage.setItem('cabinVisits',n)}catch(e){return}
 if(n<2)return;var s=['th','st','nd','rd'],v=n%100,o=n+(s[(v-20)%10]||s[v]||s[0]);var e=document.getElementById('w4');if(e){e.textContent='this is your '+o+' time here btw. i see you 👀';e.hidden=false;}})();
 (function(){var W={
- awake:["back again ? ♥",null,null,"see you on the 29th 🖤 ps. someone in the cabin woke up today and wants to sit with you"],
- d29:["its the 29th ♥","today's the day darling. i get on the train at 12, walk down to the little train station in the cabin and you can see where i am the whole way.","i cant believe its finally here. i checked that timer just as much as you did, dont pretend you didnt","see you so soon 🖤"],
- travel:["im on my way ♥","im on the train right now, probably staring out the window thinking about you. go to the train station in the cabin to see where i am.","not long now. you made this whole wait feel worth it darling","see you so soon 🖤"],
- home:["im home ♥","i made it. no more timer, no more waiting.","thank you for keeping the light on for me darling.","now go message me 🖤"]}[stage()];
+ awake:["back again ? ♥",null,null,"not long till the 29th 🖤 ps. someone in the cabin woke up today and wants to sit with you"],
+ d29:["its the 29th ♥","today's the day darling. i get on the train at 12, walk down to the little train station in the cabin and you can see where i am the whole way.","i cant believe its finally here. i checked that timer just as much as you did, dont pretend you didnt","talk to you so soon 🖤"],
+ travel:["im on my way ♥","im on the train right now, probably staring out the window thinking about you. go to the train station in the cabin to see where i am.","not long now. you made this whole wait feel worth it darling","talk to you so soon 🖤"],
+ home:["im home ♥","i made it. no more timer, no more waiting.","thank you for waiting with me darling.","now go message me 🖤"]}[stage()];
  if(W){['wHey','w1','w2','w3'].forEach(function(id,i){if(W[i]!==null){var e=document.getElementById(id);if(e)e.textContent=W[i];}});}})();
 (function(){var w=document.getElementById('welcome'),c=document.getElementById('welcomeClose');
 if(!w)return; setTimeout(function(){try{c.focus({preventScroll:true})}catch(e){}},300);
