@@ -330,8 +330,8 @@ const STORY = {
 /* time: everything below runs on UK time (same as UTC in december). ?now=2026-12-29T13:00:00Z previews a moment */
 const NOWOFF = (() => { try { const q = new URLSearchParams(location.search).get('now'); const t = q ? Date.parse(q) : NaN; return isNaN(t) ? 0 : t - Date.now(); } catch(e){ return 0; } })();
 const now = () => Date.now() + NOWOFF;
-const DAY = () => Math.floor((now() - Date.UTC(2026,11,25))/86400000); /* 0=25th 1=26th ... */
-const T = { d27: Date.UTC(2026,11,26), d29: Date.UTC(2026,11,29), train: Date.UTC(2026,11,29,12), walk: Date.UTC(2026,11,29,14,40), home: Date.UTC(2026,11,29,15) };
+const DAY = () => Math.floor((now() - Date.UTC(2026,11,24,23))/86400000); /* her midnight (sweden). 0=25th 1=26th ... */
+const T = { d27: Date.UTC(2026,11,25,23), d29: Date.UTC(2026,11,28,23), train: Date.UTC(2026,11,29,12), walk: Date.UTC(2026,11,29,14,40), home: Date.UTC(2026,11,29,15) };
 const stage = () => { const t = now(); return t >= T.home ? 'home' : t >= T.train ? 'travel' : t >= T.d29 ? 'd29' : t >= T.d27 ? 'awake' : 'base'; };
 if (now() >= T.d29) document.body.classList.add('d29');
 
@@ -351,7 +351,7 @@ function lineHTML(l){
   if (l.n) return `<p class="n">${esc(l.n)}</p>`;
   if (l.q) return `<p class="q">"${esc(l.q)}"${l.by ? `<small>${esc(l.by)}</small>` : ''}</p>`;
   if (l.candles){
-    const start = Date.UTC(2026,11,25);
+    const start = Date.UTC(2026,11,24,23);
     const lit = Math.max(0, Math.min(5, Math.floor((now() - start)/86400000) + 1));
     const days = ['25th','26th','27th','28th','29th'];
     return `<div class="candles" role="img" aria-label="${lit} of 5 candles lit">` + days.map((d,i)=>`<div class="cdl ${i<lit?'on':''}"><span class="fl"></span><span class="wax"></span><i>${d}</i></div>`).join('') + `</div><p class="cdlnote">one candle for every day closer</p>${DAY() < 4 ? '<p class="tmrw">something new tomorrow 👀</p>' : ''}`;
@@ -418,7 +418,7 @@ const cabinSVG0 = `
 </svg>`;
 
 function cabinSVG(){
-  const day = Math.max(0, Math.min(4, Math.floor((now() - Date.UTC(2026,11,25))/86400000)));
+  const day = Math.max(0, Math.min(4, Math.floor((now() - Date.UTC(2026,11,24,23))/86400000)));
   const w = 2 + day*1.6;
   let extra = `<path d="M85 95 L150 52 L215 95" stroke="#e9e2d2" stroke-opacity=".8" stroke-width="${w}" fill="none" stroke-linejoin="round"/>`
     + `<ellipse cx="102" cy="143" rx="${10+day*4}" ry="${2+day*1.2}" fill="#e9e2d2" opacity=".22"/><ellipse cx="200" cy="143" rx="${8+day*4}" ry="${2+day*1.2}" fill="#e9e2d2" opacity=".22"/>`;
