@@ -209,7 +209,7 @@ body.d29 .cabin .moon{fill:#f4b25c;opacity:1}
 <div id="toast" aria-live="polite"></div>
 <div id="music"><button id="mute" type="button" aria-label="music on or off">♪ music on</button></div>
 <canvas id="snow" aria-hidden="true"></canvas>
-<div id="clock" aria-hidden="true"></div>
+<div id="clock" aria-hidden="true">4:36</div>
 <main id="app" aria-live="polite"></main>
 
 <script>
@@ -580,7 +580,6 @@ document.addEventListener('click',function(e){if(e.target===b)return;first();},t
 document.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')first();},true);
 b.addEventListener('click',function(){off=!off;try{localStorage.setItem('cabinMusic',off?'off':'on')}catch(e){}label();if(off)fade(0);else play();});
 label();})();
-(function(){var ck=document.getElementById('clock');function t(){try{ck.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Stockholm',hour:'2-digit',minute:'2-digit'}).format(new Date(now()));}catch(e){ck.textContent='';}}t();setInterval(t,15000);})();
 (function(){if(reduce)return;var st=document.getElementById('star'),toast=document.getElementById('toast'),wishes=0,tt;
 try{wishes=+localStorage.getItem('cabinWishes')||0}catch(e){}
 function go(){if(document.getElementById('welcome')){return setTimeout(go,8000);}
