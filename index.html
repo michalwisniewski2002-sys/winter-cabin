@@ -185,6 +185,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(90,220,160,.35) 30%,rgba(
 .frostwrap{margin:22px 0 10px}
 .frost{width:100%;max-width:520px;aspect-ratio:520/220;border-radius:10px;border:6px solid #3a2e22;display:block;margin:0 auto;touch-action:none;cursor:crosshair;background:linear-gradient(#0b1020,#1a2236)}
 @media (prefers-reduced-motion:reduce){.cabin .fairy circle,#aurora{animation:none}}
+.tmrw{font-family:Caveat,cursive;font-size:clamp(19px,1.7vw,22px);color:#8a7d66;margin:2px 0 14px}
 .btn.locked{opacity:.4;cursor:default;border-style:dashed}
 .btn.locked:hover{border-color:var(--line);background:transparent}
 .journey svg{width:100%;display:block;overflow:visible}
@@ -353,7 +354,7 @@ function lineHTML(l){
     const start = Date.UTC(2026,11,25);
     const lit = Math.max(0, Math.min(5, Math.floor((now() - start)/86400000) + 1));
     const days = ['25th','26th','27th','28th','29th'];
-    return `<div class="candles" role="img" aria-label="${lit} of 5 candles lit">` + days.map((d,i)=>`<div class="cdl ${i<lit?'on':''}"><span class="fl"></span><span class="wax"></span><i>${d}</i></div>`).join('') + `</div><p class="cdlnote">one candle for every day closer</p>`;
+    return `<div class="candles" role="img" aria-label="${lit} of 5 candles lit">` + days.map((d,i)=>`<div class="cdl ${i<lit?'on':''}"><span class="fl"></span><span class="wax"></span><i>${d}</i></div>`).join('') + `</div><p class="cdlnote">one candle for every day closer</p>${DAY() < 4 ? '<p class="tmrw">something new tomorrow 👀</p>' : ''}`;
   }
   if (l.luci){
     if (stage() === 'base') return '';
