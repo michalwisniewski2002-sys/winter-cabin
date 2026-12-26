@@ -173,6 +173,18 @@ body.d29 .cabin .moon{fill:#f4b25c;opacity:1}
 @media (max-width:640px){#music a{display:none}}
 .credit{font-family:Inter,-apple-system,sans-serif;font-size:10px;letter-spacing:.06em;color:#3a3830;margin:28px 0 0;opacity:.01}
 #mute{opacity:.55}#mute:hover,#mute:focus-visible{opacity:1}
+#greet{position:fixed;top:36px;right:22px;z-index:2;font-family:Caveat,cursive;font-size:17px;color:#8a7d66}
+@media (max-width:640px){#greet{top:28px;right:14px;font-size:15px}}
+.mood{font-family:Inter,-apple-system,sans-serif;font-size:12px;letter-spacing:.08em;color:#8b8478;margin:-6px 0 18px}
+.cabin .fairy circle{animation:tw 2.4s ease-in-out infinite}
+.cabin .fairy .fl1{animation-delay:.8s}.cabin .fairy .fl2{animation-delay:1.6s}
+@keyframes tw{0%,100%{opacity:1;filter:drop-shadow(0 0 2px currentColor)}50%{opacity:.35}}
+#aurora{position:fixed;left:-10%;right:-10%;top:-12%;height:55%;z-index:0;pointer-events:none;opacity:.55;filter:blur(38px);
+background:linear-gradient(100deg,transparent 10%,rgba(90,220,160,.35) 30%,rgba(120,90,220,.3) 50%,rgba(90,220,160,.3) 70%,transparent 90%);animation:aur 14s ease-in-out infinite alternate}
+@keyframes aur{from{transform:translateX(-4%) skewY(-3deg)}to{transform:translateX(4%) skewY(3deg)}}
+.frostwrap{margin:22px 0 10px}
+.frost{width:100%;max-width:520px;aspect-ratio:520/220;border-radius:10px;border:6px solid #3a2e22;display:block;margin:0 auto;touch-action:none;cursor:crosshair;background:linear-gradient(#0b1020,#1a2236)}
+@media (prefers-reduced-motion:reduce){.cabin .fairy circle,#aurora{animation:none}}
 .btn.locked{opacity:.4;cursor:default;border-style:dashed}
 .btn.locked:hover{border-color:var(--line);background:transparent}
 .journey svg{width:100%;display:block;overflow:visible}
@@ -210,6 +222,7 @@ body.d29 .cabin .moon{fill:#f4b25c;opacity:1}
 <div id="music"><button id="mute" type="button" aria-label="music on or off">♪ music on</button></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="clock" aria-hidden="true">4:36</div>
+<div id="greet" aria-hidden="true"></div>
 <main id="app" aria-live="polite"></main>
 
 <script>
@@ -316,6 +329,7 @@ const STORY = {
 /* time: everything below runs on UK time (same as UTC in december). ?now=2026-12-29T13:00:00Z previews a moment */
 const NOWOFF = (() => { try { const q = new URLSearchParams(location.search).get('now'); const t = q ? Date.parse(q) : NaN; return isNaN(t) ? 0 : t - Date.now(); } catch(e){ return 0; } })();
 const now = () => Date.now() + NOWOFF;
+const DAY = () => Math.floor((now() - Date.UTC(2026,11,25))/86400000); /* 0=25th 1=26th ... */
 const T = { d27: Date.UTC(2026,11,26), d29: Date.UTC(2026,11,29), train: Date.UTC(2026,11,29,12), walk: Date.UTC(2026,11,29,14,40), home: Date.UTC(2026,11,29,15) };
 const stage = () => { const t = now(); return t >= T.home ? 'home' : t >= T.train ? 'travel' : t >= T.d29 ? 'd29' : t >= T.d27 ? 'awake' : 'base'; };
 if (now() >= T.d29) document.body.classList.add('d29');
@@ -407,12 +421,25 @@ function cabinSVG(){
   const w = 2 + day*1.6;
   let extra = `<path d="M85 95 L150 52 L215 95" stroke="#e9e2d2" stroke-opacity=".8" stroke-width="${w}" fill="none" stroke-linejoin="round"/>`
     + `<ellipse cx="102" cy="143" rx="${10+day*4}" ry="${2+day*1.2}" fill="#e9e2d2" opacity=".22"/><ellipse cx="200" cy="143" rx="${8+day*4}" ry="${2+day*1.2}" fill="#e9e2d2" opacity=".22"/>`;
+  const dd = DAY();
+  if (dd >= 1) extra += `<circle cx="226" cy="138" r="7.5" fill="#e9e2d2"/>`;
+  if (dd >= 2) extra += `<circle cx="226" cy="126.5" r="5.4" fill="#e9e2d2"/><circle cx="226" cy="125" r=".8" fill="#20242f"/><circle cx="226" cy="128" r=".8" fill="#20242f"/>`;
+  if (dd >= 3) extra += `<circle cx="226" cy="117.5" r="4" fill="#e9e2d2"/><circle cx="224.6" cy="116.8" r=".6" fill="#20242f"/><circle cx="227.4" cy="116.8" r=".6" fill="#20242f"/><path d="M226 118.2 L230 119 L226 119.2Z" fill="#e88a2e"/>`;
+  if (dd >= 4) extra += `<rect x="222" y="110" width="8" height="4.5" fill="#20242f"/><rect x="220.5" y="114" width="11" height="1.4" fill="#20242f"/><path d="M221.5 121 Q226 123 230.5 121 L231 123 L228 123 L229 128 L227 128 L226.5 123 Q224 123 221.5 122.5Z" fill="#c0485b"/>`;
+  if (dd >= 2){
+    const cols = ['#ffd27a','#e88a9a','#9fd0ff','#b8f0a0','#ffd27a'];
+    let L = '';
+    for (let i = 0; i <= 14; i++){ const t = i/14, x1 = 85 + t*65, y1 = 95 - t*43 + Math.sin(t*Math.PI*4)*1.5; L += `<circle class="fl${i%3}" cx="${x1.toFixed(1)}" cy="${(y1+6.5).toFixed(1)}" r="2.1" fill="${cols[i%5]}"/>`; }
+    for (let i = 1; i <= 14; i++){ const t = i/14, x2 = 150 + t*65, y2 = 52 + t*43 + Math.sin(t*Math.PI*4)*1.5; L += `<circle class="fl${i%3}" cx="${x2.toFixed(1)}" cy="${(y2+6.5).toFixed(1)}" r="2.1" fill="${cols[(i+2)%5]}"/>`; }
+    extra += `<g class="fairy">${L}</g>`;
+  }
   return cabinSVG0.replace('</svg>', extra + '</svg>');
 }
 function render(id){
   let h = '';
   if (id === 'intro'){
     h += cabinSVG() + STORY.intro.map(t => lineHTML({n:t})).join('');
+    if (DAY() === 3) h += lineHTML({n:"theres northern lights tonight. i asked for them specially for you"});
     h += `<button class="btn" data-go="room">${esc(STORY.introButton[0])}<small>${esc(STORY.introButton[1])}</small></button>`;
     h += `<p class="hint">${esc(STORY.introHint)}</p>`;
   } else if (id === 'room'){
@@ -438,7 +465,8 @@ function render(id){
 </g>
 <text class="zz" x="140" y="30">z</text><text class="zz z2" x="150" y="18">z</text>
 </svg></button></div>`;
-    h += `<div class="patwrap"><button class="pat" data-act="boop" type="button">boop his nose</button> <button class="pat" data-act="waffle" type="button">give him a bit of waffle</button> <button class="pat" data-act="log" type="button">put a log on the fire</button><br><span class="patmsg" id="patmsg" aria-live="polite">${SHOW_SLEEP && stage() !== 'base' ? '(click him to give him a pat)' : ''}</span></div>`;
+    h += `<div class="patwrap"><button class="pat" data-act="boop" type="button">boop his nose</button> <button class="pat" data-act="waffle" type="button">give him a bit of waffle</button> <button class="pat" data-act="log" type="button">put a log on the fire</button>${DAY()>=1?' <button class="pat" data-act="mug" type="button">hot chocolate i made you</button>':''}<br><span class="patmsg" id="patmsg" aria-live="polite">${SHOW_SLEEP && stage() !== 'base' ? '(click him to give him a pat)' : ''}</span></div>`;
+    { const M = [null,"lucifer today: sleepy boi, do not disturb","lucifer today: had the zoomies at 3am and is acting like nothing happened lol","lucifer today: doesnt trust the snow tbh","lucifer today: staring at the clock with you. he knows"]; const md = M[Math.min(DAY(),4)]; if (md) h += `<p class="mood">${md}</p>`; }
     h += lineHTML({n:STORY.room.doorsLead});
     h += `<div class="doors">` + STORY.doors.map(d =>
       `<button class="btn ${seen.has(d.id)?'done':''}" data-door="${d.id}">${esc(d.label)}<small>${esc(d.hint)}</small></button>`).join('') + `</div>`;
@@ -453,6 +481,7 @@ function render(id){
     h += `<button class="btn" data-go="room">${esc(STORY.backButton)}</button>`;
   } else if (id === 'ending'){
     h += '<div class="ending">' + STORY.ending.lines.map(lineHTML).join('');
+    if (DAY() >= 3) h += `<div class="frostwrap"><p class="n">i drew you something on the window. your turn XD</p><canvas class="frost" width="520" height="220" aria-label="a frosted window you can draw on"></canvas><p class="hint">just use your finger or mouse</p></div>`;
     h += `<button class="link" data-restart>${esc(STORY.ending.restart)}</button><p class="credit">music: midvinter by scott buckley (cc-by 4.0)</p></div>`;
   } else {
     const d = STORY.doors.find(x => x.id === id);
@@ -552,7 +581,7 @@ var BOOP=["boop. he sneezes, looks offended, then headbutts you anyway","boop. h
 var WAFFLE=["he sniffs the waffle, judges you, then eats it anyway","he takes the waffle very politely. then he wants another","he licks the syrup off and leaves the actual waffle. classic","he steals the whole plate when you're not looking"];
 var WIN=["he slow blinks at you. that's cat for i love you","he presses his head into your hand and fogs up the window a bit","he leans his whole weight on your arm and refuses to move","he looks at you, then back at the snow. you're allowed to stay","he purrs so loud the glass hums","he puts one white paw on your hand. very serious business"];
 var LOG=["the fire crackles and jumps up. the whole room goes gold for a bit","pop. a spark flies out and lucifer's ear twitches","the flames get taller. it's properly cosy now","the log hisses a bit, then settles in. warm"];
-var actN={pat:0,boop:0,waffle:0,log:0},winN=0;
+var actN={pat:0,boop:0,waffle:0,log:0,mug:0,},winN=0;
 function heartAt(el){var h=document.createElement('span');h.className='pathrt';h.textContent='♥';h.style.left=(30+Math.random()*40)+'%';el.appendChild(h);setTimeout(function(){h.remove()},1400);}
 document.addEventListener('click',function(e){
  var w=e.target.closest&&e.target.closest('.lucibtn');
@@ -562,10 +591,23 @@ document.addEventListener('click',function(e){
  var a=b.dataset.act,n=actN[a]++,m=document.getElementById('patmsg'),t;
  if(a==='pat'){var L=PAT_LINES;
    t=n===9?"he gets up, trots off, and comes back with a tiny toy mouse. he drops it at your feet. a gift":n===24?"25 pats. he has decided you live here now":L[n%L.length]+(n>=L.length?" ("+(n+1)+" pats)":"");}
+ else if(a==='mug'){t=["made it how you like it, extra marshmallows obv","careful its hot XD","lucifer is staring at it. its not for him buddy","chocolate moustache. cute ngl"][n%4];}
  else if(a==='log'){t=LOG[n%4];var g=document.getElementById('fireglow');g.classList.remove('up');void g.offsetWidth;g.classList.add('up');}
  else t=(a==='boop'?BOOP:WAFFLE)[n%4];
  m.textContent=t;heartAt(b.parentNode);},true);
 show('intro');
+(function(){var g=document.getElementById('greet');function u(){var h=0;try{h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Stockholm',hour:'2-digit',hour12:false}).format(new Date(now()))%24}catch(e){}
+ g.textContent=h>=5&&h<11?'god morgon sleepyhead':h<17&&h>=11?'hej älskling':h>=17&&h<22?'god kväll, puss och kram':'sov gott min duktiga tjej';}u();setInterval(u,60000);})();
+if (DAY() === 3){ var au=document.createElement('div'); au.id='aurora'; document.body.insertBefore(au, document.getElementById('snow')); }
+new MutationObserver(function(){document.querySelectorAll('canvas.frost:not([data-ok])').forEach(function(c){c.dataset.ok=1;var x=c.getContext('2d'),W=c.width,H=c.height;
+ x.fillStyle='rgba(225,232,240,.82)';x.fillRect(0,0,W,H);
+ for(var i=0;i<900;i++){x.fillStyle='rgba(255,255,255,'+(Math.random()*.25)+')';x.fillRect(Math.random()*W,Math.random()*H,Math.random()*3,Math.random()*3);}
+ x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineJoin='round';
+ x.lineWidth=7;x.beginPath();for(var t=0;t<=Math.PI*2+.05;t+=.05){var hx=16*Math.pow(Math.sin(t),3),hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));var px=W*.5+hx*4.2,py=H*.47+hy*4.2;if(t===0)x.moveTo(px,py);else x.lineTo(px,py);}x.stroke();
+ x.lineWidth=14;var d=false,lx,ly;function pos(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height];}
+ c.addEventListener('pointerdown',function(e){d=true;var p=pos(e);lx=p[0];ly=p[1];c.setPointerCapture(e.pointerId);});
+ c.addEventListener('pointermove',function(e){if(!d)return;var p=pos(e);x.beginPath();x.moveTo(lx,ly);x.lineTo(p[0],p[1]);x.stroke();lx=p[0];ly=p[1];});
+ ['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,function(){d=false;});});});}).observe(document.getElementById('app'),{childList:true,subtree:true});
 (function(){var a=new Audio('https://www.scottbuckley.com.au/library/wp-content/uploads/2021/12/Midvinter.mp3');a.loop=true;a.preload='none';a.volume=0;
 var b=document.getElementById('mute'),off=false,started=false,fadeT;try{off=localStorage.getItem('cabinMusic')==='off'}catch(e){}
 function label(){b.textContent=off?'♪ music off':'♪ music on';}
@@ -588,7 +630,7 @@ setTimeout(go,9000);})();
 (function(){var n=0;try{n=(+localStorage.getItem('cabinVisits')||0)+1;localStorage.setItem('cabinVisits',n)}catch(e){return}
 if(n<2)return;var s=['th','st','nd','rd'],v=n%100,o=n+(s[(v-20)%10]||s[v]||s[0]);var e=document.getElementById('w4');if(e){e.textContent='this is your '+o+' time here btw. i see you 👀';e.hidden=false;}})();
 (function(){var W={
- awake:["back again ? ♥",null,null,"not long till the 29th 🖤 ps. someone in the cabin woke up today and wants to sit with you"],
+ awake:["back again ? ♥",null,null,(DAY()===1?"not long till the 29th 🖤 ps. someone in the cabin woke up today and wants to sit with you":null)],
  d29:["its the 29th ♥","today's the day darling. i get on the train at 12, walk down to the little train station in the cabin and you can see where i am the whole way.","i cant believe its finally here. i checked that timer just as much as you did, dont pretend you didnt","talk to you so soon 🖤"],
  travel:["im on my way ♥","im on the train right now, probably staring out the window thinking about you. go to the train station in the cabin to see where i am.","not long now. you made this whole wait feel worth it darling","talk to you so soon 🖤"],
  home:["im home ♥","i made it. no more timer, no more waiting.","thank you for waiting with me darling.","now go message me 🖤"]}[stage()];
