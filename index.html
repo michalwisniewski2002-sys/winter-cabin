@@ -663,7 +663,7 @@ setTimeout(go,9000);})();
 (function(){var n=0;try{n=(+localStorage.getItem('cabinVisits')||0)+1;localStorage.setItem('cabinVisits',n)}catch(e){return}
 if(n<2)return;var s=['th','st','nd','rd'],v=n%100,o=n+(s[(v-20)%10]||s[v]||s[0]);var e=document.getElementById('w4');if(e){e.textContent='this is your '+o+' time here btw. i see you 👀';e.hidden=false;}})();
 (function(){var W={
- awake:["back again ? ♥",null,null,(DAY()===1?"not long till the 29th 🖤 ps. someone in the cabin woke up today and wants to sit with you":null)],
+ awake:["back again ? ♥",null,null,(DAY()===1?"not long till the 29th 🖤 ps. someone in the cabin woke up today and wants to sit with you":(DAY()>=2&&now()<Date.UTC(2026,11,28,12)?"not long till the 29th 🖤 ps. last night was so hot 💖":null))],
  d29:["its the 29th ♥","today's the day darling. i get on the train at 12, walk down to the little train station in the cabin and you can see where i am the whole way.","i cant believe its finally here. i checked that timer just as much as you did, dont pretend you didnt","talk to you so soon 🖤"],
  travel:["im on my way ♥","im on the train right now, probably staring out the window thinking about you. go to the train station in the cabin to see where i am.","not long now. you made this whole wait feel worth it darling","talk to you so soon 🖤"],
  home:["im home ♥","i made it. no more timer, no more waiting.","thank you for waiting with me darling.","now go message me 🖤"]}[stage()];
