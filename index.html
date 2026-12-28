@@ -367,10 +367,10 @@ const STORY = {
       { timer: "2026-12-29T15:00:00+00:00", done: "he's home. no more waiting." },
       { candles: true },
       { luci: true },
-      { n: "and a little further on, in pencil" },
+      { n: "and further on in the calendar, in pencil" },
       { gold: "christmas together next year?" },
       { heart: true },
-      { ps: "ps. lucifer is keeping your spot by the fire warm. and i saved you a waffle" }
+      { ps: "ps. i saved you a waffle" }
     ],
     restart: "start again"
   },
@@ -412,7 +412,7 @@ function lineHTML(l){
   }
   if (l.luci){
     if (stage() === 'base') return '';
-    return `<div class="center"><button class="lucibtn" type="button" aria-label="pat lucifer"><svg class="luci" viewBox="0 0 140 118" role="img" aria-label="lucifer, a black cat with a white chin and chest, sitting on the windowsill">
+    return `<p class="n">${stage() === 'home' ? "lucifer leaves the fire and hops up onto the windowsill next to you. nothing left to wait for, he just likes it here." : "lucifer hops up onto the windowsill next to you and presses his nose to the glass. he's looking out at all the snow with you now."}</p><div class="center"><button class="lucibtn" type="button" aria-label="pat lucifer"><svg class="luci" viewBox="0 0 140 118" role="img" aria-label="lucifer, a black cat with a white chin and chest, sitting on the windowsill">
   <rect x="0" y="106" width="140" height="8" rx="2" fill="#3a2e22"/>
   <path class="tail" d="M84 100 C112 102 120 84 110 70" stroke="#121217" stroke-width="8" fill="none" stroke-linecap="round"/>
   <ellipse cx="62" cy="82" rx="27" ry="25" fill="#121217"/>
@@ -424,7 +424,7 @@ function lineHTML(l){
   <g class="eo"><ellipse cx="54" cy="39" rx="3.6" ry="3" fill="#e8b86a"/><ellipse cx="70" cy="39" rx="3.6" ry="3" fill="#e8b86a"/><ellipse cx="54" cy="39" rx="1" ry="2.6" fill="#121217"/><ellipse cx="70" cy="39" rx="1" ry="2.6" fill="#121217"/></g><path class="es" d="M50 40 Q54 43 58 40 M66 40 Q70 43 74 40" stroke="#ece6da" stroke-width="1.4" fill="none" stroke-linecap="round"/>
   <path d="M52 51 L30 48 M52 53 L31 55 M72 51 L94 48 M72 53 L93 55" stroke="#ece6da" stroke-width=".7" opacity=".6"/>
   <ellipse cx="53" cy="104" rx="7" ry="4" fill="#ece6da"/><ellipse cx="71" cy="104" rx="7" ry="4" fill="#ece6da"/>
-</svg></button><p class="lucimsg" aria-live="polite">(click him)</p></div><p class="n">lucifer hops up onto the windowsill next to you and presses his nose to the glass. he's watching the snow with you now.</p>`;
+</svg></button><p class="lucimsg" aria-live="polite">(click him)</p></div>`;
   }
   if (l.journey){
     if (now() < T.d29) return '';
@@ -586,7 +586,7 @@ ${alert() ? '' : '<text class="zz" x="142" y="20">z</text><text class="zz z2" x=
 }
 
 /* the words she sees at 15:00 */
-const HOME_LINES = ["lucifer can finally stop guarding the window. first thing we talk about is waffles XD", "no more timer. just you and me, whenever we want 🖤", "ok now come talk to me"];
+const HOME_LINES = ["lucifer can finally stop staring at the clock. first thing we talk about is waffles XD", "no more timer. just you and me, whenever we want 🖤", "ok now come talk to me"];
 let heartsDone = false;
 function heartsUp(){
   if (heartsDone || reduce) return; heartsDone = true;
@@ -696,7 +696,7 @@ document.addEventListener('click',function(e){
  var a=b.dataset.act,n=actN[a]++,m=document.getElementById('patmsg'),t;
  if(a==='pat'){var L=alert()?PAT_29:PAT_LINES;
    t=n===9?"he gets up, trots off, and comes back with a tiny toy mouse. he drops it at your feet. a gift":n===24?"25 pats. he has decided you live here now":L[n%L.length]+(n>=L.length?" ("+(n+1)+" pats)":"");}
- else if(a==='mug'){t=["made it how you like it, extra marshmallows obv","careful its hot XD","lucifer is staring at it. its not for him buddy","chocolate moustache. cute ngl"][n%4];}
+ else if(a==='mug'){t=["made it how you like it, extra marshmallows obv","careful its hot XD",(alert()?"lucifer is staring at it. its not for him buddy":"lucifer opened one eye when he smelled it. its not for him buddy"),"chocolate moustache. cute ngl"][n%4];}
  else if(a==='log'){t=LOG[n%4];var g=document.getElementById('fireglow');g.classList.remove('up');void g.offsetWidth;g.classList.add('up');var fl=document.querySelector('.flames');if(fl){fl.classList.remove('up');void fl.getBoundingClientRect();fl.classList.add('up');}}
  else t=(a==='boop'?BOOP:WAFFLE)[n%4];
  m.textContent=t;heartAt(b.parentNode);},true);
@@ -735,7 +735,7 @@ function go(){if(document.getElementById('welcome')){return setTimeout(go,8000);
  st.classList.remove('fly');void st.offsetWidth;st.classList.add('fly');setTimeout(go,18000+Math.random()*22000);}
 st.addEventListener('animationend',function(){st.classList.remove('fly');});
 st.addEventListener('click',function(){st.classList.remove('fly');wishes++;try{localStorage.setItem('cabinWishes',wishes)}catch(e){}
- toast.textContent=wishes===1?'wish saved for the 29th ✨':wishes+' wishes saved for the 29th ✨';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},3200);});
+ toast.textContent=now()>=T.d29?'another star for your jar ✨':wishes===1?'wish saved for the 29th ✨':wishes+' wishes saved for the 29th ✨';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},3200);});
 setTimeout(go,9000);})();
 (function(){var n=0;try{n=(+localStorage.getItem('cabinVisits')||0)+1;localStorage.setItem('cabinVisits',n)}catch(e){return}
 if(n<2)return;var s=['th','st','nd','rd'],v=n%100,o=n+(s[(v-20)%10]||s[v]||s[0]);var e=document.getElementById('w4');if(e){e.textContent='this is your '+o+' time here btw. i see you 👀';e.hidden=false;}})();
