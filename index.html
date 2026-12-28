@@ -126,6 +126,13 @@ transform:rotate(-.8deg);animation:unroll 1.1s ease-out both}
 @keyframes flick{0%,100%{transform:scale(1) rotate(-1deg)}30%{transform:scale(1.06,.95) rotate(2deg)}60%{transform:scale(.96,1.05) rotate(-2deg)}}
 @media (prefers-reduced-motion:reduce){.cdl.on .fl{animation:none}}
 
+#hearts29{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+#hearts29 span{position:absolute;bottom:-50px;opacity:0;animation:h29 8s ease-in forwards}
+@keyframes h29{0%{opacity:0;transform:translateY(0)}12%{opacity:.6}75%{opacity:.4}100%{opacity:0;transform:translateY(-105vh) translateX(24px)}}
+.homelines{text-align:center;max-width:32em}.homelines .gold{margin-bottom:14px}
+.hl{font-family:Caveat,'Bradley Hand',cursive;font-size:clamp(23px,2.2vw,28px);line-height:1.35;color:var(--ink);margin:0 0 12px;opacity:0;animation:hlin 1.6s ease-out forwards}
+@keyframes hlin{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hl{animation:none;opacity:1}}
 /* rollout */
 body.d29{background:radial-gradient(ellipse at 50% 110%,#4a2a18 0%,#24171c 38%,#120f17 70%,var(--bg) 100%)}
 body.d29 .cabin .moon{fill:#f4b25c;opacity:1}
@@ -215,6 +222,38 @@ background:linear-gradient(100deg,transparent 10%,rgba(90,220,160,.35) 30%,rgba(
 .journey.home .jh{animation:rise 2.6s ease-out infinite}
 .journey.home .win{fill:#e8b86a}
 @media (prefers-reduced-motion:reduce){.timer.glow b,.journey .leg,.journey .walker,.journey .puff,.journey.home .jh{animation:none}.journey.home .jh{opacity:.8}}
+
+/* polish: one centred column, warmer buttons, readable small text */
+.n,.obj{text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance}
+.obj{max-width:34em}
+.cabin{max-width:520px;overflow:visible;margin-bottom:22px}
+.btn{text-align:center;background:rgba(40,31,33,.5);border-color:#4b3e35;transition:border-color .3s,background .3s,box-shadow .3s}
+.btn:hover,.btn:focus-visible{background:rgba(66,48,38,.6);box-shadow:0 0 26px rgba(232,184,106,.12)}
+.btn small,.hint,.mood,.pat{font-family:inherit;letter-spacing:.01em}
+.btn small{font-size:16px;font-style:italic;margin-top:2px}
+.hint{font-size:16px;font-style:italic;color:#9a9080}
+.mood{font-size:18px;font-style:italic;color:#b3a78f;text-align:center;margin:0 0 30px}
+.btn.gold{background:rgba(74,53,30,.45)}
+.scene>.btn[data-go="room"]{max-width:340px;margin-left:auto;margin-right:auto}
+.patwrap{text-align:center;max-width:470px;margin:0 auto 6px}
+.pat{font-size:17px;padding:6px 16px;background:rgba(40,31,33,.5)}
+.patwrap .pat{margin:0 3px 9px}
+.patmsg{margin:2px 0 0;min-height:1.5em;color:#d3c6ae}
+.dots{margin-bottom:18px}
+#clock{color:#9a9080}#greet{color:#b09f82}
+.cdl i,.timer i,.journey text{color:#a89d8a;fill:#a89d8a}
+.note{box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 0 50px rgba(150,105,50,.16)}
+.sleepbtn{margin:0 0 12px}.sleepcat{width:400px;max-width:100%;overflow:visible}
+.flames{transform-box:fill-box;transform-origin:50% 100%}
+.flames path{transform-box:fill-box;transform-origin:50% 100%;animation:flm 2.6s ease-in-out infinite}
+.flames .f2{animation-duration:1.9s;animation-delay:-.6s}.flames .f3{animation-duration:1.4s;animation-delay:-.3s}
+@keyframes flm{0%,100%{transform:scale(1,1)}35%{transform:scale(.97,1.06)}70%{transform:scale(1.02,.95)}}
+.flames.up{animation:flup 6s ease-out}
+@keyframes flup{0%,100%{transform:scale(1)}12%{transform:scale(1.06,1.22)}}
+.jar{filter:drop-shadow(0 0 22px rgba(255,207,112,.28))}.jarbtn{font-size:17px;font-style:italic}
+.frost{border:9px solid #4f3828;border-radius:6px;box-shadow:0 0 0 2px #2a1d15,0 14px 34px rgba(0,0,0,.45)}
+@media (max-width:640px){.sleepcat{width:320px}.n{font-size:20px;margin-bottom:16px}.btn small{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.flames,.flames path{animation:none}}
 </style>
 </head>
 <body>
@@ -349,12 +388,14 @@ const stage = () => { const t = now(); return t >= T.home ? 'home' : t >= T.trai
 if (now() >= T.d29) document.body.classList.add('d29');
 
 const LUCI = {
+  home: 'the fire is low and soft again. <span>lucifer</span> has stopped staring at the clock. he fell asleep in front of the fire like he did all the work. on the table the <span>waffles</span> are still warm.',
   awake: 'the fire is low and soft. <span>lucifer</span> is curled up asleep in front of it, one ear twitching like he\'s dreaming about something. later he\'ll want the window seat. on the table there\'s a plate of <span>waffles</span>, still warm, and the whole room smells like them.',
   d29: 'the fire is crackling. <span>lucifer</span> is curled up in front of it, but he keeps glancing at the clock. he knows today\'s the day. on the table there\'s a plate of <span>waffles</span>, still warm, and the whole room smells like them.'
 };
 const PAT_AWAKE = ["he chirps at you, then goes straight back to watching the window","he leans into your hand but keeps his eyes on the snow","he taps the glass with one paw. someone's coming, apparently","he purrs, but he's clearly on lookout duty","he does a slow blink at you. that's cat for i love you","he hops down, does one lap of the room, and hops back up","he meows at the window like it owes him something"];
 
 const SHOW_SLEEP = true;
+const alert = () => stage() === 'd29' || stage() === 'travel'; /* 29th until 15:00: lucifer is awake */
 const app = document.getElementById('app');
 const seen = new Set();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -388,16 +429,20 @@ function lineHTML(l){
   if (l.journey){
     if (now() < T.d29) return '';
     return `<div class="journey" role="img" aria-label="his journey home">
-<svg viewBox="0 30 560 90" aria-hidden="true">
+<svg viewBox="0 22 560 98" aria-hidden="true">
+  <defs><linearGradient id="hillf"><stop offset="0" stop-color="#39415a" stop-opacity="0"/><stop offset=".15" stop-color="#39415a" stop-opacity=".3"/><stop offset=".85" stop-color="#39415a" stop-opacity=".3"/><stop offset="1" stop-color="#39415a" stop-opacity="0"/></linearGradient><linearGradient id="snowf"><stop offset="0" stop-color="#c9cfdb" stop-opacity="0"/><stop offset=".12" stop-color="#c9cfdb" stop-opacity=".25"/><stop offset=".88" stop-color="#c9cfdb" stop-opacity=".25"/><stop offset="1" stop-color="#c9cfdb" stop-opacity="0"/></linearGradient></defs>
+  <path d="M0 90 Q70 66 150 82 T320 78 T470 80 T560 74 V100 H0Z" fill="url(#hillf)"/>
+  ${[[66,86,34],[88,88,46],[150,87,30],[206,88,42],[226,88,30],[300,87,38],[352,88,48],[374,88,32],[476,89,40]].map(q=>tree(q[0],q[1],q[2],'#17202a')).join('')}
+  <path d="M0 95 Q140 91 280 95 T560 93 V100 H0Z" fill="url(#snowf)"/>
   <path d="M30 88 H430" stroke="#3a4050" stroke-width="2"/><path d="M30 92 H430" stroke="#3a4050" stroke-width="2"/>
   ${Array.from({length:21},(_,i)=>`<path d="M${34+i*19} 86 V94" stroke="#2a2f3c" stroke-width="3"/>`).join('')}
   <path d="M436 90 H512" stroke="#6b5530" stroke-width="2" stroke-dasharray="3 5"/>
   <rect x="14" y="80" width="34" height="5" fill="#2a2f3c"/><text x="31" y="110" text-anchor="middle">12:00</text>
   <rect x="412" y="80" width="34" height="5" fill="#2a2f3c"/><text x="429" y="110" text-anchor="middle">14:40</text>
-  <g><path d="M504 70 L522 56 L540 70Z" fill="#2a2f3c"/><rect x="507" y="70" width="30" height="22" fill="#20242f"/><rect class="win" x="512" y="74" width="9" height="8" rx="1" fill="#4a4436"/><rect x="525" y="77" width="7" height="15" fill="#141821"/></g>
+  <g><rect x="507" y="68" width="30" height="24" fill="#3a2e2b"/><path d="M503 71 L522 55 L541 71" fill="#3a2e2b" stroke="#e9e2d2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect class="win" x="512" y="74" width="9" height="8" rx="1" fill="#4a4436"/><rect x="525" y="77" width="7" height="15" fill="#141821"/></g>
   <text x="522" y="110" text-anchor="middle">home 15:00</text>
   <g class="train"><circle class="puff" cx="10" cy="54" r="4" fill="#9aa0ad" opacity=".3"/>
-    <rect x="0" y="62" width="58" height="22" rx="7" fill="#2f3646"/><rect x="0" y="62" width="58" height="5" rx="2" fill="#6b5530"/>
+    <rect x="0" y="62" width="58" height="22" rx="7" fill="#7d3039"/><rect x="2" y="60.500" width="54" height="5" rx="2.500" fill="#e9e2d2" opacity=".9"/><rect x="0" y="79" width="58" height="2" fill="#e8b86a" opacity=".7"/>
     <rect x="7" y="69" width="9" height="7" rx="1.5" fill="#e8b86a"/><rect x="20" y="69" width="9" height="7" rx="1.5" fill="#e8b86a"/><rect x="33" y="69" width="9" height="7" rx="1.5" fill="#e8b86a"/>
     <path d="M47 68 h8 a3 3 0 0 1 3 3 v6 h-11z" fill="#e8b86a" opacity=".7"/>
     <circle cx="12" cy="86" r="3.2" fill="#141821"/><circle cx="46" cy="86" r="3.2" fill="#141821"/></g>
@@ -413,28 +458,39 @@ function lineHTML(l){
   return '';
 }
 
+const tree = (x,y,h,c='#18222b') => { const w = h*.36; return [0,1,2].map(i => { const t = y-h+i*h*.24, b = t+h*.46, k = w*(.55+i*.225); return `<path d="M${x-k} ${b} Q${x} ${b-h*.05} ${x+k} ${b} L${x} ${t}Z" fill="${c}"/><path d="M${x} ${t} L${x-k*.62} ${t+h*.285} Q${x-k*.2} ${t+h*.2} ${x} ${t+h*.25} Q${x+k*.25} ${t+h*.17} ${x+k*.5} ${t+h*.23}Z" fill="#dfe3ea" opacity=".3"/>`; }).join('') + `<rect x="${x-h*.03}" y="${y-h*.07}" width="${h*.06}" height="${h*.08}" fill="#2a211c"/>`; };
 const cabinSVG0 = `
 <svg class="cabin" viewBox="0 0 300 170" role="img" aria-label="a small cabin in the snow with one lit window">
-  <defs><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8b86a" stop-opacity=".35"/><stop offset="1" stop-color="#e8b86a" stop-opacity="0"/></radialGradient></defs>
-  <circle class="moon" cx="246" cy="34" r="12" fill="#e9e2d2" opacity=".85"/>
-  <ellipse cx="150" cy="150" rx="150" ry="22" fill="#1b202c"/>
-  <path d="M28 144 L44 98 L60 144Z M240 144 L258 90 L276 144Z M12 146 L22 118 L32 146Z" fill="#141a22"/>
-  <circle cx="131" cy="115" r="34" fill="url(#glow)"/>
-  <path d="M95 142 V92 H205 V142Z" fill="#20242f"/>
-  <path d="M85 95 L150 52 L215 95Z" fill="#2a2f3c"/>
-  <path d="M85 95 L150 52 L215 95 L208 95 L150 58 L92 95Z" fill="#e9e2d2" opacity=".18"/>
-  <rect x="166" y="64" width="12" height="20" fill="#2a2f3c"/>
-  <circle class="smoke" cx="172" cy="58" r="5" fill="#9aa0ad" opacity=".25"/>
-  <rect class="flicker" x="118" y="104" width="26" height="22" rx="2" fill="#e8b86a"/>
-  <path d="M131 104 V126 M118 115 H144" stroke="#20242f" stroke-width="1.5"/>
-  <rect x="164" y="106" width="22" height="36" rx="2" fill="#141821"/>
+  <defs>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f0b860" stop-opacity=".5"/><stop offset="1" stop-color="#e8b86a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3e6c8" stop-opacity=".32"/><stop offset="1" stop-color="#f3e6c8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="snowg" cx=".5" cy=".2" r=".62"><stop offset="0" stop-color="#8d98ae" stop-opacity=".75"/><stop offset=".55" stop-color="#4d586e" stop-opacity=".5"/><stop offset="1" stop-color="#1b202c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="drift" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#eef0f4" stop-opacity=".7"/><stop offset="1" stop-color="#eef0f4" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2e2b"/><stop offset="1" stop-color="#2a2224"/></linearGradient>
+    <linearGradient id="pane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98c"/><stop offset="1" stop-color="#e39a45"/></linearGradient>
+  </defs>
+  <circle cx="246" cy="34" r="34" fill="url(#halo)"/><circle class="moon" cx="246" cy="34" r="11" fill="#efe7d4" opacity=".92"/>
+  <ellipse cx="150" cy="156" rx="170" ry="24" fill="url(#snowg)"/>
+  ${tree(18,147,34,'#141c25')}${tree(284,147,36,'#141c25')}${tree(44,147,54)}${tree(72,145,36,'#161f28')}${tree(258,147,60)}
+  <rect x="167" y="50" width="12" height="26" fill="#6a4c42"/><path d="M167 56 H179 M167 62 H179 M173 50 V56 M170 56 V62 M176 62 V68" stroke="#46322c" stroke-width=".8"/><rect x="165.500" y="47.500" width="15" height="4" rx="1.800" fill="#e9e2d2"/>
+  <circle class="smoke" cx="173" cy="41" r="4" fill="#aab0bd" opacity=".25"/><circle class="smoke" cx="176" cy="35" r="6" fill="#aab0bd" opacity=".2" style="animation-delay:1.6s"/>
+  <path d="M95 143 V90 L150 54 L205 90 V143Z" fill="url(#wall)"/>
+  <path d="M95 101 H205 M95 109.500 H205 M95 118 H205 M95 126.500 H205 M95 135 H205" stroke="#1c1618" stroke-width=".9" opacity=".65"/>
+  <circle cx="150" cy="80" r="5.500" fill="#1b1618" stroke="#5a463a" stroke-width="1.400"/>
+  <circle cx="131" cy="115" r="38" fill="url(#glow)"/>
+  <rect class="flicker" x="118" y="104" width="26" height="22" rx="1.500" fill="url(#pane)"/>
+  <path d="M131 104 V126 M118 115 H144" stroke="#4a372b" stroke-width="1.600"/><rect x="117" y="103" width="28" height="24" rx="2" fill="none" stroke="#5a4334" stroke-width="2"/>
+  <path d="M115.500 128.500 Q131 125 146.500 128.500 V130 H115.500Z" fill="#e9e2d2" opacity=".85"/>
+  <rect x="164" y="107" width="22" height="36" rx="2" fill="#4f3527" stroke="#5f4635" stroke-width="1.200"/><path d="M171.300 108 V142 M178.600 108 V142" stroke="#38261d" stroke-width=".8"/><circle cx="182" cy="126" r="1.100" fill="#e8b86a"/>
+  <circle cx="175" cy="116" r="4.200" fill="none" stroke="#3f6b4c" stroke-width="2.200"/><circle cx="175" cy="120.200" r="1.200" fill="#c0485b"/>
+  <ellipse cx="131" cy="148" rx="30" ry="6" fill="url(#glow)"/>
 </svg>`;
 
 function cabinSVG(){
   const day = Math.max(0, Math.min(4, Math.floor((now() - Date.UTC(2026,11,24,23))/86400000)));
   const w = 2 + day*1.6;
   let extra = `<path d="M85 95 L150 52 L215 95" stroke="#e9e2d2" stroke-opacity=".8" stroke-width="${w}" fill="none" stroke-linejoin="round"/>`
-    + `<ellipse cx="102" cy="143" rx="${10+day*4}" ry="${2+day*1.2}" fill="#e9e2d2" opacity=".22"/><ellipse cx="200" cy="143" rx="${8+day*4}" ry="${2+day*1.2}" fill="#e9e2d2" opacity=".22"/>`;
+    + `<ellipse cx="102" cy="143" rx="${10+day*4}" ry="${2+day*1.2}" fill="url(#drift)"/><ellipse cx="200" cy="143" rx="${8+day*4}" ry="${2+day*1.2}" fill="url(#drift)"/>`;
   const dd = DAY();
   if (dd >= 1) extra += `<circle cx="226" cy="138" r="7.5" fill="#e9e2d2"/>`;
   if (dd >= 2) extra += `<circle cx="226" cy="126.5" r="5.4" fill="#e9e2d2"/><circle cx="226" cy="125" r=".8" fill="#20242f"/><circle cx="226" cy="128" r=".8" fill="#20242f"/>`;
@@ -459,28 +515,37 @@ function render(id){
   } else if (id === 'room'){
     h += `<div class="dots" role="img" aria-label="${seen.size} of 4 notes read">${STORY.doors.map((d,i)=>`<span class="${i<seen.size?'lit':''}"></span>`).join('')}</div>`;
     h += lineHTML({n:STORY.room.lead});
-    { const st = stage(); h += `<p class="obj">${st === 'awake' ? LUCI.awake : (st === 'base' ? STORY.room.objects : LUCI.d29)}</p>`; }
-    if (SHOW_SLEEP && stage() !== 'base') h += `<div class="center"><button class="sleepbtn" data-act="pat" type="button" aria-label="pat lucifer, asleep by the fire" title="pat him"><svg class="sleepcat" viewBox="0 0 200 124" aria-hidden="true">
+    { const st = stage(); h += `<p class="obj">${st === 'awake' ? LUCI.awake : (st === 'base' ? STORY.room.objects : st === 'home' ? LUCI.home : LUCI.d29)}</p>`; }
+    if (SHOW_SLEEP && stage() !== 'base') h += `<div class="center"><button class="sleepbtn" data-act="pat" type="button" aria-label="pat lucifer, ${alert() ? 'awake' : 'asleep'} by the fire" title="pat him"><svg class="sleepcat" viewBox="-62 -92 324 216" aria-hidden="true">
 <defs><radialGradient id="fireg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e88a2e" stop-opacity=".26"/><stop offset="1" stop-color="#e88a2e" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="100" cy="96" rx="100" ry="30" fill="url(#fireg)"/>
-<ellipse cx="100" cy="108" rx="80" ry="8" fill="#000" opacity=".35"/>
+<radialGradient id="inn" cx=".5" cy=".8" r=".8"><stop offset="0" stop-color="#8a3d18"/><stop offset=".6" stop-color="#35180f"/><stop offset="1" stop-color="#140c0c"/></radialGradient>
+<ellipse cx="100" cy="30" rx="165" ry="125" fill="url(#fireg)"/>
+<rect x="-34" y="-62" width="268" height="172" rx="3" fill="#35292a"/>
+<g stroke="#241b1d" stroke-width="1.500">${[0,1,2,3,4,5].map(i=>`<path d="M-34 ${-34+i*24} H12 M188 ${-34+i*24} H234 M${i%2?-16:-4} ${-58+i*24} v24 M${i%2?216:204} ${-58+i*24} v24"/>`).join('')}</g>
+<rect x="-46" y="-74" width="292" height="13" rx="3" fill="#6b4a33"/><rect x="-46" y="-74" width="292" height="4" rx="2" fill="#8a6345"/>
+<path d="M8 110 V10 Q8 -40 100 -40 Q192 -40 192 10 V110Z" fill="url(#inn)" stroke="#4a393a" stroke-width="4"/>
+<g class="flames"><path d="M42 108 C22 72 50 58 46 22 C68 38 72 54 74 66 C80 34 92 14 88 -18 C116 2 124 34 122 62 C132 48 136 34 134 14 C162 42 176 76 156 108Z" fill="#c9571f" opacity=".9"/><path class="f2" d="M56 108 C44 82 62 70 60 46 C76 58 80 72 84 80 C88 52 100 38 98 14 C116 34 118 58 116 80 C126 70 130 58 130 44 C148 66 156 86 144 108Z" fill="#ee9234"/><path class="f3" d="M74 108 C68 90 80 80 82 64 C94 76 96 66 100 50 C108 66 108 76 116 70 C124 84 132 94 124 108Z" fill="#ffd67c"/></g>
+<path d="M-42 -62 Q26 -40 100 -58 Q174 -40 242 -62" stroke="#35553f" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="1 5"/><path d="M-42 -62 Q26 -40 100 -58 Q174 -40 242 -62" stroke="#456b50" stroke-width="3" fill="none"/>
+<g>${[[-24,-57,'#ffd27a'],[4,-52,'#e88a9a'],[34,-51,'#ffd27a'],[66,-53,'#9fd0ff'],[100,-57,'#ffd27a'],[134,-53,'#e88a9a'],[166,-51,'#ffd27a'],[196,-52,'#9fd0ff'],[224,-57,'#ffd27a']].map(q=>`<circle cx="${q[0]}" cy="${q[1]+3}" r="2.600" fill="${q[2]}"/>`).join('')}</g>
+<ellipse cx="100" cy="110" rx="150" ry="11" fill="#5a2f2f"/><ellipse cx="100" cy="110" rx="138" ry="8" fill="none" stroke="#b98a55" stroke-width="1" opacity=".5"/>
+<ellipse cx="102" cy="110" rx="62" ry="6" fill="#000" opacity=".35"/>
 <g class="breathe">
-<path d="M30 104 C26 70 60 56 100 58 C146 60 178 74 172 102 C170 110 150 112 100 112 C60 112 32 112 30 104Z" fill="#15151b" stroke="#e8a060" stroke-opacity=".35" stroke-width="1.2"/>
-<path class="tl" d="M168 98 C186 96 190 80 178 72" stroke="#15151b" stroke-width="9" fill="none" stroke-linecap="round"/>
-<ellipse cx="84" cy="104" rx="13" ry="6" fill="#ece6da"/><ellipse cx="114" cy="104" rx="13" ry="6" fill="#ece6da"/>
-<path d="M66 40 L62 12 L84 30Z M134 40 L138 12 L116 30Z" fill="#15151b" stroke="#e8a060" stroke-opacity=".3"/>
-<path d="M69 34 L66 19 L79 30Z M131 34 L134 19 L121 30Z" fill="#4a3038"/>
-<ellipse cx="100" cy="66" rx="38" ry="34" fill="#15151b" stroke="#e8a060" stroke-opacity=".3"/>
+<path d="M53 105 C50 84 70 70 98 70 C128 68 152 82 150 103 C149 110 136 112 100 112 C66 112 54 112 53 105Z" fill="#15151b" stroke="#e8a060" stroke-opacity=".35" stroke-width="1.2"/>
+<path class="tl" d="M146 104 C168 107 180 94 170 80" stroke="#15151b" stroke-width="7" fill="none" stroke-linecap="round"/>
+<ellipse cx="87" cy="106" rx="10" ry="5" fill="#ece6da"/><ellipse cx="112" cy="106" rx="10" ry="5" fill="#ece6da"/>
+<path d="M67 56 L66 18 L94 38Z M133 56 L134 18 L106 38Z" fill="#15151b" stroke="#e8a060" stroke-opacity=".3"/>
+<path d="M71 44 L69.500 25 L84 36Z M129 44 L130.500 25 L116 36Z" fill="#4a3038"/>
+<ellipse cx="100" cy="66" rx="35" ry="31" fill="#15151b" stroke="#e8a060" stroke-opacity=".3"/>
 <path d="M99 58 L97.5 76 L102.5 76 L101 58Z" fill="#ece6da" opacity=".8"/>
 <path d="M86 84 C86 76 96 74 100 78 C104 74 114 76 114 84 C114 98 86 98 86 84Z" fill="#ece6da"/>
 <path d="M96.5 79 L103.5 79 L100 83Z" fill="#d59aa5"/>
-<path d="M78 66 Q85 71 92 66 M108 66 Q115 71 122 66" stroke="#ece6da" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+${alert() ? '<g fill="#e8b86a"><ellipse cx="85" cy="66" rx="6" ry="5"/><ellipse cx="115" cy="66" rx="6" ry="5"/></g><g fill="#15151b"><ellipse cx="87" cy="64.5" rx="1.9" ry="4"/><ellipse cx="117" cy="64.5" rx="1.9" ry="4"/></g>' : '<path d="M78 66 Q85 71 92 66 M108 66 Q115 71 122 66" stroke="#ece6da" stroke-width="1.8" fill="none" stroke-linecap="round"/>'}
 <path d="M86 84 L48 78 M86 87 L50 90 M114 84 L152 78 M114 87 L150 90" stroke="#fff" stroke-width=".7" opacity=".7"/>
 </g>
-<text class="zz" x="140" y="30">z</text><text class="zz z2" x="150" y="18">z</text>
+${alert() ? '' : '<text class="zz" x="142" y="20">z</text><text class="zz z2" x="153" y="6">z</text>'}
 </svg></button></div>`;
     h += `<div class="patwrap"><button class="pat" data-act="boop" type="button">boop his nose</button> <button class="pat" data-act="waffle" type="button">give him a bit of waffle</button> <button class="pat" data-act="log" type="button">put a log on the fire</button>${DAY()>=1?' <button class="pat" data-act="mug" type="button">hot chocolate i made you</button>':''}<br><span class="patmsg" id="patmsg" aria-live="polite">${SHOW_SLEEP && stage() !== 'base' ? '(click him to give him a pat)' : ''}</span></div>`;
-    { const M = [null,"lucifer today: sleepy boi, do not disturb","lucifer today: had the zoomies at 3am and is acting like nothing happened lol","lucifer today: doesnt trust the snow tbh","lucifer today: staring at the clock with you. he knows"]; const md = M[Math.min(DAY(),4)]; if (md) h += `<p class="mood">${md}</p>`; }
+    { const M = [null,"lucifer today: sleepy boi, do not disturb","lucifer today: had the zoomies at 3am and is acting like nothing happened lol","lucifer today: doesnt trust the snow tbh","lucifer today: staring at the clock with you. he knows"]; const md = stage() === 'home' ? 'lucifer today: off duty. very proud of himself' : M[Math.min(DAY(),4)]; if (md) h += `<p class="mood">${md}</p>`; }
     if (now() >= T.d29){
       let st = 0; try { st = +localStorage.getItem('cabinWishes') || 0; } catch(e){}
       const shown = Math.min(st, 14);
@@ -504,12 +569,12 @@ function render(id){
   } else if (id === 'station'){
     const st = stage();
     h += lineHTML({n:"you follow the little path down through the trees until you reach a tiny station."});
-    h += lineHTML({n: st === 'home' ? "the platform is empty now. the board just says arrived." : "there's only one train on the board today. it's his, taking him home."});
+    h += lineHTML({n: st === 'home' ? "the platform is empty now. the board just says arrived." : "there's only one train on the board today. it's his, taking him home."}).replace('class="n"','class="n board"');
     h += '<div class="ending">' + lineHTML({timer:"2026-12-29T15:00:00+00:00", done:"he's home. no more waiting."}) + lineHTML({journey:true}) + '</div>';
     h += `<button class="btn" data-go="room">${esc(STORY.backButton)}</button>`;
   } else if (id === 'ending'){
     h += '<div class="ending">' + STORY.ending.lines.map(lineHTML).join('');
-    if (DAY() >= 3) h += `<div class="frostwrap"><p class="n">i drew you something on the window. your turn XD</p><canvas class="frost" width="520" height="220" aria-label="a frosted window you can draw on"></canvas><p class="hint">just use your finger or mouse</p></div>`;
+    if (DAY() >= 3) h += `<div class="frostwrap"><p class="n">${DAY() >= 4 ? 'draw me something back and send me a screenshot XD' : 'i drew you something on the window. your turn XD'}</p><canvas class="frost" width="520" height="220" aria-label="a frosted window you can draw on"></canvas><p class="hint">just use your finger or mouse</p></div>`;
     h += `<button class="link" data-restart>${esc(STORY.ending.restart)}</button><p class="credit">music: midvinter by scott buckley (cc-by 4.0)</p></div>`;
   } else {
     const d = STORY.doors.find(x => x.id === id);
@@ -520,6 +585,17 @@ function render(id){
   return h;
 }
 
+/* the words she sees at 15:00 */
+const HOME_LINES = ["lucifer can finally stop guarding the window. first thing we talk about is waffles XD", "no more timer. just you and me, whenever we want 🖤", "ok now come talk to me"];
+let heartsDone = false;
+function heartsUp(){
+  if (heartsDone || reduce) return; heartsDone = true;
+  const box = document.createElement('div'); box.id = 'hearts29'; box.setAttribute('aria-hidden','true');
+  for (let i = 0; i < 34; i++){ const h = document.createElement('span'); h.textContent = '♥'; h.style.cssText = `left:${Math.random()*100}%;font-size:${14+Math.random()*26}px;animation-delay:${(Math.random()*4).toFixed(2)}s;animation-duration:${(6+Math.random()*4).toFixed(2)}s;color:${i%3?'#d9667f':'#e8b86a'}`; box.appendChild(h); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 15000);
+}
+/* if she is somewhere else in the cabin when 15:00 hits */
+if (now() < T.home){ const hw = setInterval(() => { if (now() < T.home) return; clearInterval(hw); if (!document.querySelector('.timer')){ heartsUp(); const t = document.getElementById('toast'); t.textContent = 'he made it home ♥'; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 9000); } if (current === 'room' && !document.getElementById('welcome')) show('room', true); }, 1000); }
 let timerId = null;
 function updJourney(el){
   const t = now(), tr = el.querySelector('.train'), cap = el.querySelector('.cap');
@@ -539,7 +615,7 @@ function startTimers(root){
   const upd = () => { js.forEach(updJourney); els.forEach(el => {
     const left = new Date(el.dataset.until) - now();
     el.classList.toggle('glow', left > 0 && left < 3600000);
-    if (left <= 0){ if (!el.dataset.fin){ el.dataset.fin = 1; el.innerHTML = `<p class="gold">${esc(el.dataset.done)}</p>`; } return; }
+    if (left <= 0){ if (!el.dataset.fin){ el.dataset.fin = 1; el.innerHTML = `<div class="homelines"><p class="gold">${esc(el.dataset.done)}</p>${(DAY() > 4 ? HOME_LINES.slice(1,2) : HOME_LINES).map((t,i)=>`<p class="hl" style="animation-delay:${1.6+i*2.4}s">${esc(t)}</p>`).join('')}</div>`; const bd = root.querySelector('.board'); if (bd) bd.textContent = 'the platform is empty now. the board just says arrived.'; heartsUp(); } return; }
     const s = Math.floor(left/1000), d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), sec = s%60;
     const u = (v,l) => `<span><b>${String(v).padStart(2,'0')}</b><i>${l}</i></span>`;
     el.innerHTML = u(d,'days') + u(h,'hours') + u(m,'min') + u(sec,'sec');
@@ -583,7 +659,7 @@ let W, H, flakes = [], calm = false;
 function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
 size(); addEventListener('resize', () => { size(); if (reduce) draw(); });
 for (let i = 0; i < 110; i++) flakes.push({x:Math.random()*innerWidth, y:Math.random()*innerHeight, r:Math.random()*1.9+.5, s:Math.random()*.45+.2, d:Math.random()*Math.PI*2});
-function draw(){ x.clearRect(0,0,W,H); x.fillStyle = document.body.classList.contains('d29') ? 'rgba(244,196,120,.6)' : 'rgba(239,230,214,.55)'; for (const p of flakes){ x.beginPath(); x.arc(p.x,p.y,p.r,0,7); x.fill(); } }
+function draw(){ x.clearRect(0,0,W,H); x.fillStyle = document.body.classList.contains('d29') ? 'rgba(244,196,120,.6)' : 'rgba(239,230,214,.55)'; const mid = Math.min(400, W*.5); for (const p of flakes){ const k = Math.min(1, Math.max(0, (Math.abs(p.x-W/2)-mid+90)/90)); x.globalAlpha = .28+.72*k; x.beginPath(); x.arc(p.x,p.y,p.r,0,7); x.fill(); } x.globalAlpha = 1; }
 function tick(){
   for (const p of flakes){
     if (calm){ p.s = Math.max(0, p.s - 0.004); }
@@ -605,6 +681,7 @@ addEventListener('popstate', e => {
 });
 
 var PAT_LINES=["he purrs, very quietly, like it's a secret","he stretches one paw towards you and goes back to sleep","he headbutts your hand. that means more please","he rolls onto his back. it's a trap. it's always a trap","his tail flicks once. you are allowed to stay","he opens one eye, decides you're okay, and closes it again","the purring gets louder. the fire crackles along"];
+var PAT_29=["he purrs, but his eyes stay on the clock","he headbutts your hand, then checks the clock again","he puts one white paw on your hand. not long now","he slow blinks at you. that's cat for i love you","his tail flicks. he is trying to act calm about it"];
 var BOOP=["boop. he sneezes, looks offended, then headbutts you anyway","boop. his ears go flat for one second. then he purrs","boop. he boops you back with his whole face","boop. he blinks at you like you've lost your mind"];
 var WAFFLE=["he sniffs the waffle, judges you, then eats it anyway","he takes the waffle very politely. then he wants another","he licks the syrup off and leaves the actual waffle. classic","he steals the whole plate when you're not looking"];
 var WIN=["he slow blinks at you. that's cat for i love you","he presses his head into your hand and fogs up the window a bit","he leans his whole weight on your arm and refuses to move","he looks at you, then back at the snow. you're allowed to stay","he purrs so loud the glass hums","he puts one white paw on your hand. very serious business"];
@@ -617,18 +694,18 @@ document.addEventListener('click',function(e){
   var mm=w.parentNode.querySelector('.lucimsg');mm.textContent=WIN[winN%WIN.length];winN++;heartAt(w);return;}
  var b=e.target.closest&&e.target.closest('[data-act]');if(!b)return;e.stopPropagation();
  var a=b.dataset.act,n=actN[a]++,m=document.getElementById('patmsg'),t;
- if(a==='pat'){var L=PAT_LINES;
+ if(a==='pat'){var L=alert()?PAT_29:PAT_LINES;
    t=n===9?"he gets up, trots off, and comes back with a tiny toy mouse. he drops it at your feet. a gift":n===24?"25 pats. he has decided you live here now":L[n%L.length]+(n>=L.length?" ("+(n+1)+" pats)":"");}
  else if(a==='mug'){t=["made it how you like it, extra marshmallows obv","careful its hot XD","lucifer is staring at it. its not for him buddy","chocolate moustache. cute ngl"][n%4];}
- else if(a==='log'){t=LOG[n%4];var g=document.getElementById('fireglow');g.classList.remove('up');void g.offsetWidth;g.classList.add('up');}
+ else if(a==='log'){t=LOG[n%4];var g=document.getElementById('fireglow');g.classList.remove('up');void g.offsetWidth;g.classList.add('up');var fl=document.querySelector('.flames');if(fl){fl.classList.remove('up');void fl.getBoundingClientRect();fl.classList.add('up');}}
  else t=(a==='boop'?BOOP:WAFFLE)[n%4];
  m.textContent=t;heartAt(b.parentNode);},true);
 show('intro');
 document.addEventListener('click',function(e){var j=e.target.closest&&e.target.closest('.jarbtn');if(!j||j.classList.contains('open'))return;e.stopPropagation();
  j.querySelectorAll('.js').forEach(function(s,i){s.style.setProperty('--jx',((i%5)-2)*14+'px');s.style.animationDelay=(i*0.08)+'s';});
- j.classList.add('open');var st=+j.dataset.stars||0,w=Math.max(1,Math.ceil(st/5));
+ j.classList.add('open');var st=+j.dataset.stars||0,w=Math.min(5,Math.max(1,Math.ceil(st/5)));
  var m=j.parentNode.querySelector('.jarmsg');
- setTimeout(function(){m.textContent=(st===0?"you didnt catch any stars XD but you still get one wish.":"you caught "+st+" star"+(st===1?"":"s")+". thats "+w+" wish"+(w===1?"":"es")+".")+" you can ask me anything, "+(w===1?"once":w+" times")+", and ill do it 🖤";},700);},true);
+ setTimeout(function(){m.textContent=(st===0?"you didnt catch any stars XD but you still get one wish.":"you caught "+st+" star"+(st===1?"":"s")+". "+(st>25?"lucifer says the limit is ":"thats ")+w+" wish"+(w===1?"":"es")+(st>25?" XD":"."))+" you can ask me anything, "+(w===1?"once":w+" times")+", and ill do it 🖤";},700);},true);
 (function(){var g=document.getElementById('greet');function u(){var h=0;try{h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Stockholm',hour:'2-digit',hour12:false}).format(new Date(now()))%24}catch(e){}
  g.textContent=h>=5&&h<11?'god morgon sleepyhead':h<17&&h>=11?'hej älskling':h>=17&&h<22?'god kväll, puss och kram':'sov gott min duktiga tjej';}u();setInterval(u,60000);})();
 if (DAY() === 3){ var au=document.createElement('div'); au.id='aurora'; document.body.insertBefore(au, document.getElementById('snow')); }
@@ -664,15 +741,23 @@ setTimeout(go,9000);})();
 if(n<2)return;var s=['th','st','nd','rd'],v=n%100,o=n+(s[(v-20)%10]||s[v]||s[0]);var e=document.getElementById('w4');if(e){e.textContent='this is your '+o+' time here btw. i see you 👀';e.hidden=false;}})();
 (function(){var W={
  awake:["back again ? ♥",null,null,(DAY()===1?"not long till the 29th 🖤 ps. someone in the cabin woke up today and wants to sit with you":(DAY()>=2?"not long till the 29th 🖤 ps. last night was so hot 🥵 (okay maybe not last night anymore XD but you know what i mean)":null))],
- d29:["its the 29th ♥","today's the day darling. i get on the train at 12, walk down to the little train station in the cabin and you can see where i am the whole way.","i cant believe its finally here. i checked that timer just as much as you did, dont pretend you didnt","talk to you so soon 🖤"],
+ d29:["its the 29th ♥","today's the day darling. i get on the train at 12, walk down to the little train station in the cabin and you can see where i am the whole way (if the train behaves XD)","i cant believe its finally here. i checked that timer just as much as you did, dont pretend you didnt","talk to you so soon 🖤"],
  travel:["im on my way ♥","im on the train right now, probably staring out the window thinking about you. go to the train station in the cabin to see where i am.","not long now. you made this whole wait feel worth it darling","talk to you so soon 🖤"],
- home:["im home ♥","i made it. no more timer, no more waiting.","thank you for waiting with me darling.","now go message me 🖤"]}[stage()];
+ home:DAY()>4?["still here ♥","the timer is gone but the cabin isnt going anywhere.","come sit by the fire whenever you want","🖤"]:["im home ♥","i made it. no more timer, no more waiting.","thank you for waiting with me darling.","now go message me 🖤"]}[stage()];
  if(W){['wHey','w1','w2','w3'].forEach(function(id,i){if(W[i]!==null){var e=document.getElementById(id);if(e)e.textContent=W[i];}});}})();
 (function(){var w=document.getElementById('welcome'),c=document.getElementById('welcomeClose');
 if(!w)return; setTimeout(function(){try{c.focus({preventScroll:true})}catch(e){}},300);
 function close(){w.classList.add('hide');setTimeout(function(){w.remove();var b=document.querySelector('#app button');if(b)b.focus({preventScroll:true});},800);}
 c.addEventListener('click',close);
 document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Enter')&&document.getElementById('welcome')&&!w.classList.contains('hide')){e.preventDefault();e.stopPropagation();close();}},true);})();
+/* tab left open: refresh for the new day/letter when she comes back to it, or if it sat untouched past midnight */
+(function(){var day0=DAY(),st0=stage(),last=Date.now(),busy=false;
+['pointerdown','pointermove','keydown','scroll'].forEach(function(n){addEventListener(n,function(){last=Date.now();},{passive:true,capture:true});});
+function fresh(){if(busy)return;busy=true;fetch(location.href,{cache:'no-store'}).then(function(r){if(r.ok)location.reload();else busy=false;}).catch(function(){busy=false;});}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&(DAY()!==day0||stage()!==st0))fresh();});
+setInterval(function(){if(DAY()===day0)return;
+ if(DAY()>=4&&!document.body.classList.contains('d29')){document.body.classList.add('d29');var au=document.getElementById('aurora');if(au)au.remove();}
+ if(!document.hidden&&Date.now()-last>300000)fresh();},5000);})();
 </script>
 </body>
 </html>
